@@ -604,6 +604,18 @@ elseif(NOT DEFINED CMAKE_OSX_SYSROOT_INT)
           OUTPUT_STRIP_TRAILING_WHITESPACE)
 endif()
 
+# xcodebuild can be present but non-functional, e.g. on macOS systems
+# with only the Command Line Tools installed: /usr/bin/xcodebuild is a
+# shim that errors out, and the lookup above then defines
+# CMAKE_OSX_SYSROOT_INT as an *empty* string, which the guard below
+# does not catch. Fall back to xcrun, which works with CLT as well.
+if(NOT DEFINED CMAKE_OSX_SYSROOT_INT OR CMAKE_OSX_SYSROOT_INT STREQUAL "")
+  execute_process(COMMAND xcrun --sdk ${SDK_NAME} --show-sdk-path
+          OUTPUT_VARIABLE CMAKE_OSX_SYSROOT_INT
+          ERROR_QUIET
+          OUTPUT_STRIP_TRAILING_WHITESPACE)
+endif()
+
 if (NOT DEFINED CMAKE_OSX_SYSROOT_INT AND NOT DEFINED CMAKE_OSX_SYSROOT)
   message(SEND_ERROR "Please make sure that Xcode is installed and that the toolchain"
           "is pointing to the correct path. Please run:"
