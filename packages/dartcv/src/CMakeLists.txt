@@ -149,9 +149,20 @@ if(DARTCV_BUILD_OPENCV_FROM_SOURCE)
     set(OPENCV_EXTRA_MODULES_PATH ${opencv_contrib_SOURCE_DIR}/modules CACHE PATH "Path to opencv_contrib modules" FORCE)
   endif()
 
+  # Apply OpenCV 4.x compatibility patches (e.g. iOS 15+ AVFoundation
+  # VideoCapture fix from opencv/opencv#31507, which is not backported to 4.x).
+  # Restricted strictly to OpenCV 4.x so 5.x builds remain untouched.
+  set(_opencv_patch_args)
+  if(OPENCV_VERSION VERSION_GREATER_EQUAL "4.0" AND OPENCV_VERSION VERSION_LESS "5.0")
+    set(_opencv_patch_args
+      PATCH_COMMAND "${CMAKE_COMMAND}" -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/patch_opencv_4x.cmake"
+    )
+  endif()
+
   FetchContent_Declare(
     opencv
     URL https://github.com/opencv/opencv/archive/refs/tags/${OPENCV_VERSION}.tar.gz
+    ${_opencv_patch_args}
   )
   FetchContent_MakeAvailable(opencv)
   set(DARTCV_DEP_INCLUDE_DIRS
