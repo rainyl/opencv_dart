@@ -26,6 +26,7 @@ if(NOT EXISTS "${_avf_file}")
 endif()
 
 file(READ "${_avf_file}" _avf_content)
+string(REPLACE "\r\n" "\n" _avf_content "${_avf_content}")
 
 set(_avf_old [=[
         [mAsset loadTracksWithMediaType:AVMediaTypeVideo completionHandler:^(NSArray<AVAssetTrack *>* tracks, NSError* err) {
@@ -53,7 +54,17 @@ set(_avf_new [=[
 string(FIND "${_avf_content}" "${_avf_old}" _old_idx)
 if(NOT _old_idx EQUAL -1)
   string(REPLACE "${_avf_old}" "${_avf_new}" _avf_patched "${_avf_content}")
-  file(WRITE "${_avf_file}" "${_avf_patched}")
+  if(CMAKE_VERSION VERSION_GREATER_EQUAL "3.18")
+    # Write with explicit LF endings so Windows text-mode I/O does not convert
+    # LF to CRLF. `@ONLY` performs single-pass substitution on `@_avf_out@`
+    # and leaves Objective-C `@...` tokens inside the variable intact.
+    # `file(CONFIGURE)` always appends a trailing newline, so strip one if
+    # already present to preserve the file's exact ending.
+    string(REGEX REPLACE "\n$" "" _avf_out "${_avf_patched}")
+    file(CONFIGURE OUTPUT "${_avf_file}" CONTENT "@_avf_out@" @ONLY NEWLINE_STYLE LF)
+  else()
+    file(WRITE "${_avf_file}" "${_avf_patched}")
+  endif()
   message(STATUS "[dartcv] Patched OpenCV 4.x modules/videoio/src/cap_avfoundation.mm for iOS 15+ VideoCapture")
 else()
   string(FIND "${_avf_content}" "${_avf_new}" _new_idx)

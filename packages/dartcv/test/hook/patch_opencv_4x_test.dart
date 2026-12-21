@@ -161,6 +161,30 @@ void main() {
     expect(avf.lastModifiedSync(), mtimeBefore);
   });
 
+  test('normalizes CRLF input and writes LF output idempotently', () async {
+    final crlfBroken = _brokenSnippet.replaceAll('\n', '\r\n');
+    final avf = _createAvFoundationFile(tempDir, crlfBroken);
+
+    final first = await Process.run(
+      'cmake',
+      ['-P', _cmakePath(patchScript)],
+      workingDirectory: tempDir.path,
+    );
+    expect(first.exitCode, 0, reason: _combinedOutput(first));
+    final patched = avf.readAsStringSync();
+    expect(patched, isNot(contains('\r')));
+    expect(patched, _expectedPatchedSnippet);
+
+    final second = await Process.run(
+      'cmake',
+      ['-P', _cmakePath(patchScript)],
+      workingDirectory: tempDir.path,
+    );
+    expect(second.exitCode, 0, reason: _combinedOutput(second));
+    expect(_combinedOutput(second), contains('already patched'));
+    expect(avf.readAsStringSync(), _expectedPatchedSnippet);
+  });
+
   test('patches target specified via -DOPENCV_SOURCE_DIR from another directory', () async {
     final sourceDir = Directory('${tempDir.path}/opencv_src')..createSync();
     final otherDir = Directory('${tempDir.path}/other_cwd')..createSync();
@@ -277,7 +301,7 @@ endif()
 include(FetchContent)
 FetchContent_Declare(
   opencv
-  URL "${tarball.uri}"
+  URL "${_cmakePath(tarball)}"
   PATCH_COMMAND "\${CMAKE_COMMAND}" -P "${_cmakePath(patchScript)}"
 )
 FetchContent_MakeAvailable(opencv)
