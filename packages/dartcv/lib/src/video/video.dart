@@ -11,9 +11,11 @@ import '../core/mat.dart';
 import '../core/mat_type.dart';
 import '../core/point.dart';
 import '../core/rect.dart';
+import '../core/scalar.dart';
 import '../core/size.dart';
 import '../core/termcriteria.dart';
 import '../core/vec.dart';
+import '../dnn/dnn.dart';
 import '../ffi.dart' as ffi;
 import '../g/constants.g.dart';
 import '../package_ffi.dart';
@@ -280,6 +282,145 @@ class TrackerMIL extends CvStruct<cvg.TrackerMIL> {
 
   @override
   cvg.TrackerMIL get ref => ptr.ref;
+}
+
+/// TrackerVit is a lightweight single-object tracker based on a vision transformer.
+///
+/// It needs OpenCV built with the `dnn` module, so add both `video` and `dnn`
+/// to `hooks.user_defines.dartcv4.include_modules`.
+///
+/// The model (about 700 kB) is `object_tracking_vittrack_2023sep.onnx` from
+/// https://github.com/opencv/opencv_zoo/tree/main/models/object_tracking_vittrack
+///
+/// see: https://github.com/opencv/opencv/blob/4.x/modules/video/include/opencv2/video/tracking.hpp
+class TrackerVit extends CvStruct<cvg.TrackerVit> {
+  TrackerVit(cvg.TrackerVitPtr ptr, [bool attach = true]) : super.fromPointer(ptr) {
+    if (attach) {
+      finalizer.attach(this, ptr.cast(), detach: this);
+    }
+  }
+
+  /// Create a TrackerVit from the ONNX model at [model].
+  ///
+  /// [backend] and [target] are the dnn backend/target ids, e.g. `DNN_BACKEND_DEFAULT`
+  /// and `DNN_TARGET_CPU`. [meanvalue] and [stdvalue] are the normalized
+  /// preprocessing values, they default to OpenCV's (ImageNet's) values.
+  /// [trackingScoreThreshold] is the score below which [update] reports the target as lost.
+  factory TrackerVit.create(
+    String model, {
+    int backend = 0,
+    int target = 0,
+    Scalar? meanvalue,
+    Scalar? stdvalue,
+    double trackingScoreThreshold = 0.20,
+  }) {
+    meanvalue ??= Scalar(0.485, 0.456, 0.406);
+    stdvalue ??= Scalar(0.229, 0.224, 0.225);
+    final p = calloc<cvg.TrackerVit>();
+    final cModel = model.toNativeUtf8().cast<ffi.Char>();
+    try {
+      cvRun(
+        () => cvideo.cv_TrackerVit_create(
+          cModel,
+          backend,
+          target,
+          meanvalue!.ref,
+          stdvalue!.ref,
+          trackingScoreThreshold,
+          p,
+        ),
+      );
+    } catch (_) {
+      calloc.free(p);
+      rethrow;
+    } finally {
+      calloc.free(cModel);
+    }
+    return TrackerVit(p);
+  }
+
+  /// Create a TrackerVit from an already loaded [model], e.g. [Net.fromOnnxBytes]
+  /// when the model ships as a Flutter asset rather than a file.
+  ///
+  /// The dnn backend and target are the ones set on [model] with
+  /// [Net.setPreferableBackend] and [Net.setPreferableTarget].
+  /// See [TrackerVit.create] for [meanvalue], [stdvalue] and [trackingScoreThreshold].
+  factory TrackerVit.fromNet(
+    Net model, {
+    Scalar? meanvalue,
+    Scalar? stdvalue,
+    double trackingScoreThreshold = 0.20,
+  }) {
+    meanvalue ??= Scalar(0.485, 0.456, 0.406);
+    stdvalue ??= Scalar(0.229, 0.224, 0.225);
+    final p = calloc<cvg.TrackerVit>();
+    try {
+      cvRun(
+        () => cvideo.cv_TrackerVit_create_1(
+          model.ref,
+          meanvalue!.ref,
+          stdvalue!.ref,
+          trackingScoreThreshold,
+          p,
+        ),
+      );
+    } catch (_) {
+      calloc.free(p);
+      rethrow;
+    }
+    return TrackerVit(p);
+  }
+
+  /// Initialize the tracker with a known bounding box that surrounds the target.
+  /// https://docs.opencv.org/4.x/d0/d0a/classcv_1_1Tracker.html
+  void init(InputArray image, Rect boundingBox) {
+    cvAssert(boundingBox.x >= 0, "boundingBox.x must be >= 0");
+    cvAssert(boundingBox.y >= 0, "boundingBox.y must be >= 0");
+    cvAssert(
+      boundingBox.right <= image.cols,
+      "boundingBox.right=${boundingBox.right} must be <= image.cols=${image.cols}",
+    );
+    cvAssert(
+      boundingBox.bottom <= image.rows,
+      "boundingBox.bottom=${boundingBox.bottom} must be <= image.rows=${image.rows}",
+    );
+
+    cvRun(() => cvideo.cv_TrackerVit_init(ref, image.ref, boundingBox.ref, ffi.nullptr));
+  }
+
+  /// Update the tracker, find the new most likely bounding box for the target.
+  ///
+  /// Returns false (target lost) when [getTrackingScore] is below the
+  /// `trackingScoreThreshold` passed to [TrackerVit.create].
+  /// https://docs.opencv.org/4.x/d0/d0a/classcv_1_1Tracker.html#a92d2012f576e6c06eb2e257d110a6529
+  (bool, Rect) update(Mat img) {
+    final bBox = calloc<cvg.CvRect>();
+    final p = calloc<ffi.Bool>();
+    cvRun(() => cvideo.cv_TrackerVit_update(ref, img.ref, bBox, p, ffi.nullptr));
+    final rval = (p.value, Rect.fromPointer(bBox));
+    calloc.free(p);
+    return rval;
+  }
+
+  /// Return the tracking score of the last [update], in `[0, 1]`.
+  double getTrackingScore() {
+    final p = calloc<ffi.Float>();
+    cvRun(() => cvideo.cv_TrackerVit_getTrackingScore(ref, p));
+    final rval = p.value;
+    calloc.free(p);
+    return rval;
+  }
+
+  static final finalizer = OcvFinalizer<cvg.TrackerVitPtr>(cvideo.addresses.cv_TrackerVit_close);
+
+  @override
+  void freeNative() {
+    finalizer.detach(this);
+    cvideo.cv_TrackerVit_close(ptr);
+  }
+
+  @override
+  cvg.TrackerVit get ref => ptr.ref;
 }
 
 /// KalmanFilter implements a standard Kalman filter http://en.wikipedia.org/wiki/Kalman_filter.

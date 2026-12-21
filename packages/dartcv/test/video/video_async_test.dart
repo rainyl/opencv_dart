@@ -100,6 +100,30 @@ void main() async {
     tracker.dispose();
   });
 
+  test('cv.TrackerVitAsync', () async {
+    final img = await cv.imreadAsync("test/images/lenna.png", flags: cv.IMREAD_COLOR);
+    expect(img.isEmpty, false);
+    final rect = cv.Rect(100, 150, 200, 241);
+    final tracker = cv.TrackerVit.create("test/models/object_tracking_vittrack_2023sep.onnx");
+    await tracker.initAsync(img, rect);
+
+    final roi = cv.Rect(30, 20, img.cols - 30, img.rows - 20);
+    final shifted = img.region(roi).clone();
+    final (ok, box) = await tracker.updateAsync(shifted);
+    expect(ok, true);
+    expect(tracker.getTrackingScore(), greaterThan(0.2));
+    // ViT regresses the box size too, so compare the centers
+    expect(box.x + box.width / 2, closeTo(rect.x + rect.width / 2 - 30, 15));
+    expect(box.y + box.height / 2, closeTo(rect.y + rect.height / 2 - 20, 15));
+
+    rect.dispose();
+    roi.dispose();
+    box.dispose();
+    shifted.dispose();
+    img.dispose();
+    tracker.dispose();
+  });
+
   test('cv.KalmanFilterAsync', () async {
     final kf = cv.KalmanFilter.create(2, 1, controlParams: 1);
     await kf.initAsync(2, 1, controlParams: 1);

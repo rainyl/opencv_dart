@@ -11,6 +11,7 @@ ffi-native:
 import:
   symbol-files:
     - 'package:dartcv4/src/g/types.yaml'
+    - 'package:dartcv4/src/g/dnn.yaml'
 compiler-opts: "-Isrc -Idartcv"
 sort: true
 include-unused-typedefs: true

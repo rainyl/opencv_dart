@@ -92,6 +92,73 @@ void main() async {
     tracker.dispose();
   });
 
+  test('cv.TrackerVit', () {
+    final img = cv.imread("test/images/lenna.png", flags: cv.IMREAD_COLOR);
+    expect(img.isEmpty, false);
+    final rect = cv.Rect(100, 150, 200, 241);
+    final tracker = cv.TrackerVit.create("test/models/object_tracking_vittrack_2023sep.onnx");
+    tracker.init(img, rect);
+
+    // shift the scene 30 px left and 20 px up, the box should follow it
+    final roi = cv.Rect(30, 20, img.cols - 30, img.rows - 20);
+    final shifted = img.region(roi).clone();
+    final (ok, box) = tracker.update(shifted);
+    expect(ok, true);
+    expect(tracker.getTrackingScore(), greaterThan(0.2));
+    // ViT regresses the box size too, so compare the centers
+    expect(box.x + box.width / 2, closeTo(rect.x + rect.width / 2 - 30, 15));
+    expect(box.y + box.height / 2, closeTo(rect.y + rect.height / 2 - 20, 15));
+
+    // a blank frame has nothing to track
+    final blank = cv.Mat.zeros(img.rows, img.cols, cv.MatType.CV_8UC3);
+    final (okBlank, _) = tracker.update(blank);
+    expect(okBlank, false);
+    expect(tracker.getTrackingScore(), lessThan(0.2));
+
+    // a missing model is an error, not a crash
+    expect(() => cv.TrackerVit.create("/nonexistent/vittrack.onnx"), throwsA(isA<cv.CvException>()));
+
+    rect.dispose();
+    roi.dispose();
+    box.dispose();
+    shifted.dispose();
+    blank.dispose();
+    img.dispose();
+    tracker.dispose();
+  });
+
+  test('cv.TrackerVit.fromNet', () {
+    final img = cv.imread("test/images/lenna.png", flags: cv.IMREAD_COLOR);
+    expect(img.isEmpty, false);
+    final rect = cv.Rect(100, 150, 200, 241);
+    final net = cv.Net.fromOnnx("test/models/object_tracking_vittrack_2023sep.onnx");
+    net.setPreferableBackend(cv.DNN_BACKEND_OPENCV);
+    net.setPreferableTarget(cv.DNN_TARGET_CPU);
+    final tracker = cv.TrackerVit.fromNet(net);
+    tracker.init(img, rect);
+
+    final roi = cv.Rect(30, 20, img.cols - 30, img.rows - 20);
+    final shifted = img.region(roi).clone();
+    final (ok, box) = tracker.update(shifted);
+    expect(ok, true);
+    expect(tracker.getTrackingScore(), greaterThan(0.2));
+    expect(box.x + box.width / 2, closeTo(rect.x + rect.width / 2 - 30, 15));
+    expect(box.y + box.height / 2, closeTo(rect.y + rect.height / 2 - 20, 15));
+
+    // an empty net is an error, not a crash
+    final empty = cv.Net.empty();
+    expect(() => cv.TrackerVit.fromNet(empty).init(img, rect), throwsA(isA<cv.CvException>()));
+
+    rect.dispose();
+    roi.dispose();
+    box.dispose();
+    shifted.dispose();
+    img.dispose();
+    tracker.dispose();
+    net.dispose();
+    empty.dispose();
+  });
+
   test('cv.KalmanFilter', () {
     final kf = cv.KalmanFilter.create(2, 1, controlParams: 1);
     kf.init(2, 1, controlParams: 1);

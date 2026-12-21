@@ -14,15 +14,18 @@ library;
 
 import 'dart:ffi' as ffi;
 import 'package:dartcv4/src/g/types.g.dart' as imp$1;
+import 'package:dartcv4/src/g/dnn.g.dart' as imp$2;
 import 'package:meta/meta.dart' as meta;
 import '' as self;
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(BackgroundSubtractorKNN, Mat, Mat, imp$1.CvCallback_0)>()
-external ffi.Pointer<CvStatus> cv_BackgroundSubtractorKNN_apply(
+@ffi.Native<
+  ffi.Pointer<imp$2.CvStatus> Function(BackgroundSubtractorKNN, imp$2.Mat, imp$2.Mat, imp$1.CvCallback_0)
+>()
+external ffi.Pointer<imp$2.CvStatus> cv_BackgroundSubtractorKNN_apply(
   BackgroundSubtractorKNN self$1,
-  Mat src,
-  Mat dst,
+  imp$2.Mat src,
+  imp$2.Mat dst,
   imp$1.CvCallback_0 callback,
 );
 
@@ -33,16 +36,16 @@ external void cv_BackgroundSubtractorKNN_close(
 );
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(ffi.Pointer<BackgroundSubtractorKNN>)>()
-external ffi.Pointer<CvStatus> cv_BackgroundSubtractorKNN_create(
+@ffi.Native<ffi.Pointer<imp$2.CvStatus> Function(ffi.Pointer<BackgroundSubtractorKNN>)>()
+external ffi.Pointer<imp$2.CvStatus> cv_BackgroundSubtractorKNN_create(
   ffi.Pointer<BackgroundSubtractorKNN> rval,
 );
 
 @meta.RecordUse()
 @ffi.Native<
-  ffi.Pointer<CvStatus> Function(ffi.Int, ffi.Double, ffi.Bool, ffi.Pointer<BackgroundSubtractorKNN>)
+  ffi.Pointer<imp$2.CvStatus> Function(ffi.Int, ffi.Double, ffi.Bool, ffi.Pointer<BackgroundSubtractorKNN>)
 >()
-external ffi.Pointer<CvStatus> cv_BackgroundSubtractorKNN_create_1(
+external ffi.Pointer<imp$2.CvStatus> cv_BackgroundSubtractorKNN_create_1(
   int history,
   double dist2Threshold,
   bool detectShadows,
@@ -50,11 +53,13 @@ external ffi.Pointer<CvStatus> cv_BackgroundSubtractorKNN_create_1(
 );
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(BackgroundSubtractorMOG2, Mat, Mat, imp$1.CvCallback_0)>()
-external ffi.Pointer<CvStatus> cv_BackgroundSubtractorMOG2_apply(
+@ffi.Native<
+  ffi.Pointer<imp$2.CvStatus> Function(BackgroundSubtractorMOG2, imp$2.Mat, imp$2.Mat, imp$1.CvCallback_0)
+>()
+external ffi.Pointer<imp$2.CvStatus> cv_BackgroundSubtractorMOG2_apply(
   BackgroundSubtractorMOG2 self$1,
-  Mat src,
-  Mat dst,
+  imp$2.Mat src,
+  imp$2.Mat dst,
   imp$1.CvCallback_0 callback,
 );
 
@@ -65,16 +70,16 @@ external void cv_BackgroundSubtractorMOG2_close(
 );
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(ffi.Pointer<BackgroundSubtractorMOG2>)>()
-external ffi.Pointer<CvStatus> cv_BackgroundSubtractorMOG2_create(
+@ffi.Native<ffi.Pointer<imp$2.CvStatus> Function(ffi.Pointer<BackgroundSubtractorMOG2>)>()
+external ffi.Pointer<imp$2.CvStatus> cv_BackgroundSubtractorMOG2_create(
   ffi.Pointer<BackgroundSubtractorMOG2> rval,
 );
 
 @meta.RecordUse()
 @ffi.Native<
-  ffi.Pointer<CvStatus> Function(ffi.Int, ffi.Double, ffi.Bool, ffi.Pointer<BackgroundSubtractorMOG2>)
+  ffi.Pointer<imp$2.CvStatus> Function(ffi.Int, ffi.Double, ffi.Bool, ffi.Pointer<BackgroundSubtractorMOG2>)
 >()
-external ffi.Pointer<CvStatus> cv_BackgroundSubtractorMOG2_create_1(
+external ffi.Pointer<imp$2.CvStatus> cv_BackgroundSubtractorMOG2_create_1(
   int history,
   double varThreshold,
   bool detectShadows,
@@ -88,17 +93,21 @@ external void cv_KalmanFilter_close(
 );
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(KalmanFilter, Mat, ffi.Pointer<Mat>, imp$1.CvCallback_0)>()
-external ffi.Pointer<CvStatus> cv_KalmanFilter_correct(
+@ffi.Native<
+  ffi.Pointer<imp$2.CvStatus> Function(KalmanFilter, imp$2.Mat, ffi.Pointer<imp$2.Mat>, imp$1.CvCallback_0)
+>()
+external ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_correct(
   KalmanFilter self$1,
-  Mat measurement,
-  ffi.Pointer<Mat> rval,
+  imp$2.Mat measurement,
+  ffi.Pointer<imp$2.Mat> rval,
   imp$1.CvCallback_0 callback,
 );
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(ffi.Int, ffi.Int, ffi.Int, ffi.Int, ffi.Pointer<KalmanFilter>)>()
-external ffi.Pointer<CvStatus> cv_KalmanFilter_create(
+@ffi.Native<
+  ffi.Pointer<imp$2.CvStatus> Function(ffi.Int, ffi.Int, ffi.Int, ffi.Int, ffi.Pointer<KalmanFilter>)
+>()
+external ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_create(
   int dynamParams,
   int measureParams,
   int controlParams,
@@ -107,113 +116,113 @@ external ffi.Pointer<CvStatus> cv_KalmanFilter_create(
 );
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(KalmanFilter, ffi.Pointer<Mat>)>()
-external ffi.Pointer<CvStatus> cv_KalmanFilter_get_controlMatrix(
+@ffi.Native<ffi.Pointer<imp$2.CvStatus> Function(KalmanFilter, ffi.Pointer<imp$2.Mat>)>()
+external ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_get_controlMatrix(
   KalmanFilter self$1,
-  ffi.Pointer<Mat> rval,
+  ffi.Pointer<imp$2.Mat> rval,
 );
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(KalmanFilter, ffi.Pointer<Mat>)>()
-external ffi.Pointer<CvStatus> cv_KalmanFilter_get_errorCovPost(
+@ffi.Native<ffi.Pointer<imp$2.CvStatus> Function(KalmanFilter, ffi.Pointer<imp$2.Mat>)>()
+external ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_get_errorCovPost(
   KalmanFilter self$1,
-  ffi.Pointer<Mat> rval,
+  ffi.Pointer<imp$2.Mat> rval,
 );
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(KalmanFilter, ffi.Pointer<Mat>)>()
-external ffi.Pointer<CvStatus> cv_KalmanFilter_get_errorCovPre(
+@ffi.Native<ffi.Pointer<imp$2.CvStatus> Function(KalmanFilter, ffi.Pointer<imp$2.Mat>)>()
+external ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_get_errorCovPre(
   KalmanFilter self$1,
-  ffi.Pointer<Mat> rval,
+  ffi.Pointer<imp$2.Mat> rval,
 );
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(KalmanFilter, ffi.Pointer<Mat>)>()
-external ffi.Pointer<CvStatus> cv_KalmanFilter_get_gain(
+@ffi.Native<ffi.Pointer<imp$2.CvStatus> Function(KalmanFilter, ffi.Pointer<imp$2.Mat>)>()
+external ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_get_gain(
   KalmanFilter self$1,
-  ffi.Pointer<Mat> rval,
+  ffi.Pointer<imp$2.Mat> rval,
 );
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(KalmanFilter, ffi.Pointer<Mat>)>()
-external ffi.Pointer<CvStatus> cv_KalmanFilter_get_measurementMatrix(
+@ffi.Native<ffi.Pointer<imp$2.CvStatus> Function(KalmanFilter, ffi.Pointer<imp$2.Mat>)>()
+external ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_get_measurementMatrix(
   KalmanFilter self$1,
-  ffi.Pointer<Mat> rval,
+  ffi.Pointer<imp$2.Mat> rval,
 );
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(KalmanFilter, ffi.Pointer<Mat>)>()
-external ffi.Pointer<CvStatus> cv_KalmanFilter_get_measurementNoiseCov(
+@ffi.Native<ffi.Pointer<imp$2.CvStatus> Function(KalmanFilter, ffi.Pointer<imp$2.Mat>)>()
+external ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_get_measurementNoiseCov(
   KalmanFilter self$1,
-  ffi.Pointer<Mat> rval,
+  ffi.Pointer<imp$2.Mat> rval,
 );
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(KalmanFilter, ffi.Pointer<Mat>)>()
-external ffi.Pointer<CvStatus> cv_KalmanFilter_get_processNoiseCov(
+@ffi.Native<ffi.Pointer<imp$2.CvStatus> Function(KalmanFilter, ffi.Pointer<imp$2.Mat>)>()
+external ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_get_processNoiseCov(
   KalmanFilter self$1,
-  ffi.Pointer<Mat> rval,
+  ffi.Pointer<imp$2.Mat> rval,
 );
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(KalmanFilter, ffi.Pointer<Mat>)>()
-external ffi.Pointer<CvStatus> cv_KalmanFilter_get_statePost(
+@ffi.Native<ffi.Pointer<imp$2.CvStatus> Function(KalmanFilter, ffi.Pointer<imp$2.Mat>)>()
+external ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_get_statePost(
   KalmanFilter self$1,
-  ffi.Pointer<Mat> rval,
+  ffi.Pointer<imp$2.Mat> rval,
 );
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(KalmanFilter, ffi.Pointer<Mat>)>()
-external ffi.Pointer<CvStatus> cv_KalmanFilter_get_statePre(
+@ffi.Native<ffi.Pointer<imp$2.CvStatus> Function(KalmanFilter, ffi.Pointer<imp$2.Mat>)>()
+external ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_get_statePre(
   KalmanFilter self$1,
-  ffi.Pointer<Mat> rval,
+  ffi.Pointer<imp$2.Mat> rval,
 );
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(KalmanFilter, ffi.Pointer<Mat>)>()
-external ffi.Pointer<CvStatus> cv_KalmanFilter_get_temp1(
+@ffi.Native<ffi.Pointer<imp$2.CvStatus> Function(KalmanFilter, ffi.Pointer<imp$2.Mat>)>()
+external ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_get_temp1(
   KalmanFilter self$1,
-  ffi.Pointer<Mat> rval,
+  ffi.Pointer<imp$2.Mat> rval,
 );
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(KalmanFilter, ffi.Pointer<Mat>)>()
-external ffi.Pointer<CvStatus> cv_KalmanFilter_get_temp2(
+@ffi.Native<ffi.Pointer<imp$2.CvStatus> Function(KalmanFilter, ffi.Pointer<imp$2.Mat>)>()
+external ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_get_temp2(
   KalmanFilter self$1,
-  ffi.Pointer<Mat> rval,
+  ffi.Pointer<imp$2.Mat> rval,
 );
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(KalmanFilter, ffi.Pointer<Mat>)>()
-external ffi.Pointer<CvStatus> cv_KalmanFilter_get_temp3(
+@ffi.Native<ffi.Pointer<imp$2.CvStatus> Function(KalmanFilter, ffi.Pointer<imp$2.Mat>)>()
+external ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_get_temp3(
   KalmanFilter self$1,
-  ffi.Pointer<Mat> rval,
+  ffi.Pointer<imp$2.Mat> rval,
 );
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(KalmanFilter, ffi.Pointer<Mat>)>()
-external ffi.Pointer<CvStatus> cv_KalmanFilter_get_temp4(
+@ffi.Native<ffi.Pointer<imp$2.CvStatus> Function(KalmanFilter, ffi.Pointer<imp$2.Mat>)>()
+external ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_get_temp4(
   KalmanFilter self$1,
-  ffi.Pointer<Mat> rval,
+  ffi.Pointer<imp$2.Mat> rval,
 );
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(KalmanFilter, ffi.Pointer<Mat>)>()
-external ffi.Pointer<CvStatus> cv_KalmanFilter_get_temp5(
+@ffi.Native<ffi.Pointer<imp$2.CvStatus> Function(KalmanFilter, ffi.Pointer<imp$2.Mat>)>()
+external ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_get_temp5(
   KalmanFilter self$1,
-  ffi.Pointer<Mat> rval,
+  ffi.Pointer<imp$2.Mat> rval,
 );
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(KalmanFilter, ffi.Pointer<Mat>)>()
-external ffi.Pointer<CvStatus> cv_KalmanFilter_get_transitionMatrix(
+@ffi.Native<ffi.Pointer<imp$2.CvStatus> Function(KalmanFilter, ffi.Pointer<imp$2.Mat>)>()
+external ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_get_transitionMatrix(
   KalmanFilter self$1,
-  ffi.Pointer<Mat> rval,
+  ffi.Pointer<imp$2.Mat> rval,
 );
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(KalmanFilter, ffi.Int, ffi.Int, imp$1.CvCallback_0)>()
-external ffi.Pointer<CvStatus> cv_KalmanFilter_init(
+@ffi.Native<ffi.Pointer<imp$2.CvStatus> Function(KalmanFilter, ffi.Int, ffi.Int, imp$1.CvCallback_0)>()
+external ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_init(
   KalmanFilter self$1,
   int dynamParams,
   int measureParams,
@@ -222,9 +231,9 @@ external ffi.Pointer<CvStatus> cv_KalmanFilter_init(
 
 @meta.RecordUse()
 @ffi.Native<
-  ffi.Pointer<CvStatus> Function(KalmanFilter, ffi.Int, ffi.Int, ffi.Int, ffi.Int, imp$1.CvCallback_0)
+  ffi.Pointer<imp$2.CvStatus> Function(KalmanFilter, ffi.Int, ffi.Int, ffi.Int, ffi.Int, imp$1.CvCallback_0)
 >()
-external ffi.Pointer<CvStatus> cv_KalmanFilter_init_1(
+external ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_init_1(
   KalmanFilter self$1,
   int dynamParams,
   int measureParams,
@@ -234,90 +243,92 @@ external ffi.Pointer<CvStatus> cv_KalmanFilter_init_1(
 );
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(KalmanFilter, ffi.Pointer<Mat>, imp$1.CvCallback_0)>()
-external ffi.Pointer<CvStatus> cv_KalmanFilter_predict(
+@ffi.Native<ffi.Pointer<imp$2.CvStatus> Function(KalmanFilter, ffi.Pointer<imp$2.Mat>, imp$1.CvCallback_0)>()
+external ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_predict(
   KalmanFilter self$1,
-  ffi.Pointer<Mat> rval,
+  ffi.Pointer<imp$2.Mat> rval,
   imp$1.CvCallback_0 callback,
 );
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(KalmanFilter, Mat, ffi.Pointer<Mat>, imp$1.CvCallback_0)>()
-external ffi.Pointer<CvStatus> cv_KalmanFilter_predict_1(
+@ffi.Native<
+  ffi.Pointer<imp$2.CvStatus> Function(KalmanFilter, imp$2.Mat, ffi.Pointer<imp$2.Mat>, imp$1.CvCallback_0)
+>()
+external ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_predict_1(
   KalmanFilter self$1,
-  Mat control,
-  ffi.Pointer<Mat> rval,
+  imp$2.Mat control,
+  ffi.Pointer<imp$2.Mat> rval,
   imp$1.CvCallback_0 callback,
 );
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(KalmanFilter, Mat)>()
-external ffi.Pointer<CvStatus> cv_KalmanFilter_set_controlMatrix(
+@ffi.Native<ffi.Pointer<imp$2.CvStatus> Function(KalmanFilter, imp$2.Mat)>()
+external ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_set_controlMatrix(
   KalmanFilter self$1,
-  Mat controlMatrix,
+  imp$2.Mat controlMatrix,
 );
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(KalmanFilter, Mat)>()
-external ffi.Pointer<CvStatus> cv_KalmanFilter_set_errorCovPost(
+@ffi.Native<ffi.Pointer<imp$2.CvStatus> Function(KalmanFilter, imp$2.Mat)>()
+external ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_set_errorCovPost(
   KalmanFilter self$1,
-  Mat errorCovPost,
+  imp$2.Mat errorCovPost,
 );
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(KalmanFilter, Mat)>()
-external ffi.Pointer<CvStatus> cv_KalmanFilter_set_errorCovPre(
+@ffi.Native<ffi.Pointer<imp$2.CvStatus> Function(KalmanFilter, imp$2.Mat)>()
+external ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_set_errorCovPre(
   KalmanFilter self$1,
-  Mat errorCovPre,
+  imp$2.Mat errorCovPre,
 );
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(KalmanFilter, Mat)>()
-external ffi.Pointer<CvStatus> cv_KalmanFilter_set_gain(
+@ffi.Native<ffi.Pointer<imp$2.CvStatus> Function(KalmanFilter, imp$2.Mat)>()
+external ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_set_gain(
   KalmanFilter self$1,
-  Mat gain,
+  imp$2.Mat gain,
 );
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(KalmanFilter, Mat)>()
-external ffi.Pointer<CvStatus> cv_KalmanFilter_set_measurementMatrix(
+@ffi.Native<ffi.Pointer<imp$2.CvStatus> Function(KalmanFilter, imp$2.Mat)>()
+external ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_set_measurementMatrix(
   KalmanFilter self$1,
-  Mat measurementMatrix,
+  imp$2.Mat measurementMatrix,
 );
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(KalmanFilter, Mat)>()
-external ffi.Pointer<CvStatus> cv_KalmanFilter_set_measurementNoiseCov(
+@ffi.Native<ffi.Pointer<imp$2.CvStatus> Function(KalmanFilter, imp$2.Mat)>()
+external ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_set_measurementNoiseCov(
   KalmanFilter self$1,
-  Mat measurementNoiseCov,
+  imp$2.Mat measurementNoiseCov,
 );
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(KalmanFilter, Mat)>()
-external ffi.Pointer<CvStatus> cv_KalmanFilter_set_processNoiseCov(
+@ffi.Native<ffi.Pointer<imp$2.CvStatus> Function(KalmanFilter, imp$2.Mat)>()
+external ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_set_processNoiseCov(
   KalmanFilter self$1,
-  Mat processNoiseCov,
+  imp$2.Mat processNoiseCov,
 );
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(KalmanFilter, Mat)>()
-external ffi.Pointer<CvStatus> cv_KalmanFilter_set_statePost(
+@ffi.Native<ffi.Pointer<imp$2.CvStatus> Function(KalmanFilter, imp$2.Mat)>()
+external ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_set_statePost(
   KalmanFilter self$1,
-  Mat statePost,
+  imp$2.Mat statePost,
 );
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(KalmanFilter, Mat)>()
-external ffi.Pointer<CvStatus> cv_KalmanFilter_set_statePre(
+@ffi.Native<ffi.Pointer<imp$2.CvStatus> Function(KalmanFilter, imp$2.Mat)>()
+external ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_set_statePre(
   KalmanFilter self$1,
-  Mat statePre,
+  imp$2.Mat statePre,
 );
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(KalmanFilter, Mat)>()
-external ffi.Pointer<CvStatus> cv_KalmanFilter_set_transitionMatrix(
+@ffi.Native<ffi.Pointer<imp$2.CvStatus> Function(KalmanFilter, imp$2.Mat)>()
+external ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_set_transitionMatrix(
   KalmanFilter self$1,
-  Mat transitionMatrix,
+  imp$2.Mat transitionMatrix,
 );
 
 @meta.RecordUse()
@@ -327,33 +338,107 @@ external void cv_TrackerMIL_close(
 );
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(ffi.Pointer<TrackerMIL>)>()
-external ffi.Pointer<CvStatus> cv_TrackerMIL_create(
+@ffi.Native<ffi.Pointer<imp$2.CvStatus> Function(ffi.Pointer<TrackerMIL>)>()
+external ffi.Pointer<imp$2.CvStatus> cv_TrackerMIL_create(
   ffi.Pointer<TrackerMIL> rval,
 );
 
 @meta.RecordUse()
-@ffi.Native<ffi.Pointer<CvStatus> Function(TrackerMIL, Mat, CvRect, imp$1.CvCallback_0)>()
-external ffi.Pointer<CvStatus> cv_TrackerMIL_init(
+@ffi.Native<ffi.Pointer<imp$2.CvStatus> Function(TrackerMIL, imp$2.Mat, CvRect, imp$1.CvCallback_0)>()
+external ffi.Pointer<imp$2.CvStatus> cv_TrackerMIL_init(
   TrackerMIL self$1,
-  Mat image,
+  imp$2.Mat image,
   CvRect bbox,
   imp$1.CvCallback_0 callback,
 );
 
 @meta.RecordUse()
 @ffi.Native<
-  ffi.Pointer<CvStatus> Function(
+  ffi.Pointer<imp$2.CvStatus> Function(
     TrackerMIL,
-    Mat,
+    imp$2.Mat,
     ffi.Pointer<CvRect>,
     ffi.Pointer<ffi.Bool>,
     imp$1.CvCallback_0,
   )
 >()
-external ffi.Pointer<CvStatus> cv_TrackerMIL_update(
+external ffi.Pointer<imp$2.CvStatus> cv_TrackerMIL_update(
   TrackerMIL self$1,
-  Mat image,
+  imp$2.Mat image,
+  ffi.Pointer<CvRect> boundingBox,
+  ffi.Pointer<ffi.Bool> rval,
+  imp$1.CvCallback_0 callback,
+);
+
+@meta.RecordUse()
+@ffi.Native<ffi.Void Function(TrackerVitPtr)>()
+external void cv_TrackerVit_close(
+  TrackerVitPtr self$1,
+);
+
+@meta.RecordUse()
+@ffi.Native<
+  ffi.Pointer<imp$2.CvStatus> Function(
+    ffi.Pointer<ffi.Char>,
+    ffi.Int,
+    ffi.Int,
+    imp$2.Scalar,
+    imp$2.Scalar,
+    ffi.Float,
+    ffi.Pointer<TrackerVit>,
+  )
+>()
+external ffi.Pointer<imp$2.CvStatus> cv_TrackerVit_create(
+  ffi.Pointer<ffi.Char> model,
+  int backend,
+  int target,
+  imp$2.Scalar meanvalue,
+  imp$2.Scalar stdvalue,
+  double trackingScoreThreshold,
+  ffi.Pointer<TrackerVit> rval,
+);
+
+@meta.RecordUse()
+@ffi.Native<
+  ffi.Pointer<imp$2.CvStatus> Function(Net, imp$2.Scalar, imp$2.Scalar, ffi.Float, ffi.Pointer<TrackerVit>)
+>()
+external ffi.Pointer<imp$2.CvStatus> cv_TrackerVit_create_1(
+  Net model,
+  imp$2.Scalar meanvalue,
+  imp$2.Scalar stdvalue,
+  double trackingScoreThreshold,
+  ffi.Pointer<TrackerVit> rval,
+);
+
+@meta.RecordUse()
+@ffi.Native<ffi.Pointer<imp$2.CvStatus> Function(TrackerVit, ffi.Pointer<ffi.Float>)>()
+external ffi.Pointer<imp$2.CvStatus> cv_TrackerVit_getTrackingScore(
+  TrackerVit self$1,
+  ffi.Pointer<ffi.Float> rval,
+);
+
+@meta.RecordUse()
+@ffi.Native<ffi.Pointer<imp$2.CvStatus> Function(TrackerVit, imp$2.Mat, CvRect, imp$1.CvCallback_0)>()
+external ffi.Pointer<imp$2.CvStatus> cv_TrackerVit_init(
+  TrackerVit self$1,
+  imp$2.Mat image,
+  CvRect bbox,
+  imp$1.CvCallback_0 callback,
+);
+
+@meta.RecordUse()
+@ffi.Native<
+  ffi.Pointer<imp$2.CvStatus> Function(
+    TrackerVit,
+    imp$2.Mat,
+    ffi.Pointer<CvRect>,
+    ffi.Pointer<ffi.Bool>,
+    imp$1.CvCallback_0,
+  )
+>()
+external ffi.Pointer<imp$2.CvStatus> cv_TrackerVit_update(
+  TrackerVit self$1,
+  imp$2.Mat image,
   ffi.Pointer<CvRect> boundingBox,
   ffi.Pointer<ffi.Bool> rval,
   imp$1.CvCallback_0 callback,
@@ -361,10 +446,10 @@ external ffi.Pointer<CvStatus> cv_TrackerMIL_update(
 
 @meta.RecordUse()
 @ffi.Native<
-  ffi.Pointer<CvStatus> Function(
-    Mat,
-    Mat,
-    Mat,
+  ffi.Pointer<imp$2.CvStatus> Function(
+    imp$2.Mat,
+    imp$2.Mat,
+    imp$2.Mat,
     ffi.Double,
     ffi.Int,
     ffi.Int,
@@ -375,10 +460,10 @@ external ffi.Pointer<CvStatus> cv_TrackerMIL_update(
     imp$1.CvCallback_0,
   )
 >()
-external ffi.Pointer<CvStatus> cv_calcOpticalFlowFarneback(
-  Mat prevImg,
-  Mat nextImg,
-  Mat flow,
+external ffi.Pointer<imp$2.CvStatus> cv_calcOpticalFlowFarneback(
+  imp$2.Mat prevImg,
+  imp$2.Mat nextImg,
+  imp$2.Mat flow,
   double pyrScale,
   int levels,
   int winsize,
@@ -391,36 +476,36 @@ external ffi.Pointer<CvStatus> cv_calcOpticalFlowFarneback(
 
 @meta.RecordUse()
 @ffi.Native<
-  ffi.Pointer<CvStatus> Function(
-    Mat,
-    Mat,
+  ffi.Pointer<imp$2.CvStatus> Function(
+    imp$2.Mat,
+    imp$2.Mat,
     VecPoint2f,
     ffi.Pointer<VecPoint2f>,
-    ffi.Pointer<VecUChar>,
-    ffi.Pointer<VecF32>,
+    ffi.Pointer<imp$2.VecUChar>,
+    ffi.Pointer<imp$2.VecF32>,
     imp$1.CvCallback_0,
   )
 >()
-external ffi.Pointer<CvStatus> cv_calcOpticalFlowPyrLK(
-  Mat prevImg,
-  Mat nextImg,
+external ffi.Pointer<imp$2.CvStatus> cv_calcOpticalFlowPyrLK(
+  imp$2.Mat prevImg,
+  imp$2.Mat nextImg,
   VecPoint2f prevPts,
   ffi.Pointer<VecPoint2f> nextPts,
-  ffi.Pointer<VecUChar> status,
-  ffi.Pointer<VecF32> err,
+  ffi.Pointer<imp$2.VecUChar> status,
+  ffi.Pointer<imp$2.VecF32> err,
   imp$1.CvCallback_0 callback,
 );
 
 @meta.RecordUse()
 @ffi.Native<
-  ffi.Pointer<CvStatus> Function(
-    Mat,
-    Mat,
+  ffi.Pointer<imp$2.CvStatus> Function(
+    imp$2.Mat,
+    imp$2.Mat,
     VecPoint2f,
     ffi.Pointer<VecPoint2f>,
-    ffi.Pointer<VecUChar>,
-    ffi.Pointer<VecF32>,
-    CvSize,
+    ffi.Pointer<imp$2.VecUChar>,
+    ffi.Pointer<imp$2.VecF32>,
+    imp$2.CvSize,
     ffi.Int,
     TermCriteria,
     ffi.Int,
@@ -428,14 +513,14 @@ external ffi.Pointer<CvStatus> cv_calcOpticalFlowPyrLK(
     imp$1.CvCallback_0,
   )
 >()
-external ffi.Pointer<CvStatus> cv_calcOpticalFlowPyrLK_1(
-  Mat prevImg,
-  Mat nextImg,
+external ffi.Pointer<imp$2.CvStatus> cv_calcOpticalFlowPyrLK_1(
+  imp$2.Mat prevImg,
+  imp$2.Mat nextImg,
   VecPoint2f prevPts,
   ffi.Pointer<VecPoint2f> nextPts,
-  ffi.Pointer<VecUChar> status,
-  ffi.Pointer<VecF32> err,
-  CvSize winSize,
+  ffi.Pointer<imp$2.VecUChar> status,
+  ffi.Pointer<imp$2.VecF32> err,
+  imp$2.CvSize winSize,
   int maxLevel,
   TermCriteria criteria,
   int flags,
@@ -445,25 +530,25 @@ external ffi.Pointer<CvStatus> cv_calcOpticalFlowPyrLK_1(
 
 @meta.RecordUse()
 @ffi.Native<
-  ffi.Pointer<CvStatus> Function(
-    Mat,
-    Mat,
-    Mat,
+  ffi.Pointer<imp$2.CvStatus> Function(
+    imp$2.Mat,
+    imp$2.Mat,
+    imp$2.Mat,
     ffi.Int,
     TermCriteria,
-    Mat,
+    imp$2.Mat,
     ffi.Int,
     ffi.Pointer<ffi.Double>,
     imp$1.CvCallback_0,
   )
 >()
-external ffi.Pointer<CvStatus> cv_findTransformECC(
-  Mat templateImage,
-  Mat inputImage,
-  Mat warpMatrix,
+external ffi.Pointer<imp$2.CvStatus> cv_findTransformECC(
+  imp$2.Mat templateImage,
+  imp$2.Mat inputImage,
+  imp$2.Mat warpMatrix,
   int motionType,
   TermCriteria criteria,
-  Mat inputMask,
+  imp$2.Mat inputMask,
   int gaussFiltSize,
   ffi.Pointer<ffi.Double> rval,
   imp$1.CvCallback_0 callback,
@@ -481,6 +566,8 @@ class _SymbolAddresses {
       ffi.Native.addressOf(self.cv_KalmanFilter_close);
   ffi.Pointer<ffi.NativeFunction<ffi.Void Function(TrackerMILPtr)>> get cv_TrackerMIL_close =>
       ffi.Native.addressOf(self.cv_TrackerMIL_close);
+  ffi.Pointer<ffi.NativeFunction<ffi.Void Function(TrackerVitPtr)>> get cv_TrackerVit_close =>
+      ffi.Native.addressOf(self.cv_TrackerVit_close);
 }
 
 final class BackgroundSubtractorKNN extends ffi.Struct {
@@ -505,8 +592,6 @@ final class BackgroundSubtractorMOG2 extends ffi.Struct {
 
 typedef BackgroundSubtractorMOG2Ptr = ffi.Pointer<BackgroundSubtractorMOG2>;
 typedef CvRect = imp$1.CvRect;
-typedef CvSize = imp$1.CvSize;
-typedef CvStatus = imp$1.CvStatus;
 
 final class KalmanFilter extends ffi.Struct {
   external ffi.Pointer<ffi.Void> ptr;
@@ -518,7 +603,7 @@ final class KalmanFilter extends ffi.Struct {
 }
 
 typedef KalmanFilterPtr = ffi.Pointer<KalmanFilter>;
-typedef Mat = imp$1.Mat;
+typedef Net = imp$2.Net;
 typedef TermCriteria = imp$1.TermCriteria;
 
 final class Tracker extends ffi.Struct {
@@ -552,6 +637,15 @@ final class TrackerMIL extends ffi.Struct {
 
 typedef TrackerMILPtr = ffi.Pointer<TrackerMIL>;
 typedef TrackerPtr = ffi.Pointer<Tracker>;
-typedef VecF32 = imp$1.VecF32;
+
+final class TrackerVit extends ffi.Struct {
+  external ffi.Pointer<ffi.Void> ptr;
+
+  static ffi.Pointer<TrackerVit> $allocate(
+    ffi.Allocator $allocator, {
+    required ffi.Pointer<ffi.Void> ptr,
+  }) => $allocator<TrackerVit>()..ref.ptr = ptr;
+}
+
+typedef TrackerVitPtr = ffi.Pointer<TrackerVit>;
 typedef VecPoint2f = imp$1.VecPoint2f;
-typedef VecUChar = imp$1.VecUChar;

@@ -252,6 +252,13 @@ see [awesome-opencv_dart](https://github.com/rainyl/awesome-opencv_dart) and sha
                 </a>
             </td>
             <td align="center">
+                <a href="https://github.com/siromermer">
+                    <img src="https://avatars.githubusercontent.com/u/113242649?v=4" width="100;" alt="siromermer"/>
+                    <br />
+                    <sub><b>Ömer  Günaydın</b></sub>
+                </a>
+            </td>
+            <td align="center">
                 <a href="https://github.com/totemat">
                     <img src="https://avatars.githubusercontent.com/u/9088953?v=4" width="100;" alt="totemat"/>
                     <br />
