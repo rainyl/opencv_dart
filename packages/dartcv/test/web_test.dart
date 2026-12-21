@@ -91,6 +91,7 @@ const _optionalFixtures = [
   'models/face_recognition_sface_2021dec.onnx',
   'models/googlenet-9.onnx',
   'models/googlenet_float32.tflite',
+  'models/object_tracking_vittrack_2023sep.onnx',
   'models/openface.nn4.small2.v1.t7',
   'models/sr.caffemodel',
   'models/sr.prototxt',

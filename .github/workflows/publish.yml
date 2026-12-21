@@ -97,7 +97,7 @@ jobs:
         with:
           path: packages/dartcv/test/models
           # Bump the trailing version if the `dnn_test_files` release is replaced.
-          key: models-dnn_test_files-v1
+          key: models-dnn_test_files-v2
       - name: Download the dnn test models
         if: steps.models.outputs.cache-hit != 'true'
         uses: robinraju/release-downloader@v1.10
@@ -230,7 +230,7 @@ jobs:
         with:
           path: packages/dartcv/test/models
           # Bump the trailing version if the `dnn_test_files` release is replaced.
-          key: models-dnn_test_files-v1
+          key: models-dnn_test_files-v2
       - name: Download the dnn test models
         if: steps.models.outputs.cache-hit != 'true'
         uses: robinraju/release-downloader@v1.10

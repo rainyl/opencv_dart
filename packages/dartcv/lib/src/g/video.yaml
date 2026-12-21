@@ -92,6 +92,18 @@ files:
         name: cv_TrackerMIL_init
       c:@F@cv_TrackerMIL_update:
         name: cv_TrackerMIL_update
+      c:@F@cv_TrackerVit_close:
+        name: cv_TrackerVit_close
+      c:@F@cv_TrackerVit_create:
+        name: cv_TrackerVit_create
+      c:@F@cv_TrackerVit_create_1:
+        name: cv_TrackerVit_create_1
+      c:@F@cv_TrackerVit_getTrackingScore:
+        name: cv_TrackerVit_getTrackingScore
+      c:@F@cv_TrackerVit_init:
+        name: cv_TrackerVit_init
+      c:@F@cv_TrackerVit_update:
+        name: cv_TrackerVit_update
       c:@F@cv_calcOpticalFlowFarneback:
         name: cv_calcOpticalFlowFarneback
       c:@F@cv_calcOpticalFlowPyrLK:
@@ -112,22 +124,16 @@ files:
         name: TrackerGOTURN
       c:@S@TrackerMIL:
         name: TrackerMIL
+      c:@S@TrackerVit:
+        name: TrackerVit
+      c:dnn.h@T@Net:
+        name: Net
       c:types.h@T@CvRect:
         name: CvRect
-      c:types.h@T@CvSize:
-        name: CvSize
-      c:types.h@T@CvStatus:
-        name: CvStatus
-      c:types.h@T@Mat:
-        name: Mat
       c:types.h@T@TermCriteria:
         name: TermCriteria
-      c:types.h@T@VecF32:
-        name: VecF32
       c:types.h@T@VecPoint2f:
         name: VecPoint2f
-      c:types.h@T@VecUChar:
-        name: VecUChar
       c:video.h@T@BackgroundSubtractorKNNPtr:
         name: BackgroundSubtractorKNNPtr
       c:video.h@T@BackgroundSubtractorMOG2Ptr:
@@ -140,3 +146,5 @@ files:
         name: TrackerMILPtr
       c:video.h@T@TrackerPtr:
         name: TrackerPtr
+      c:video.h@T@TrackerVitPtr:
+        name: TrackerVitPtr

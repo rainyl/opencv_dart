@@ -214,6 +214,71 @@ void cv_TrackerMIL_close(TrackerMILPtr self) {
     CVD_FREE(self);
 }
 
+#ifdef HAVE_OPENCV_DNN
+CvStatus* cv_TrackerVit_create(
+    const char* model,
+    int backend,
+    int target,
+    Scalar meanvalue,
+    Scalar stdvalue,
+    float trackingScoreThreshold,
+    TrackerVit* rval
+) {
+    BEGIN_WRAP
+    cv::TrackerVit::Params params;
+    params.net = model;
+    params.backend = backend;
+    params.target = target;
+    params.meanvalue = cv::Scalar(meanvalue.val1, meanvalue.val2, meanvalue.val3, meanvalue.val4);
+    params.stdvalue = cv::Scalar(stdvalue.val1, stdvalue.val2, stdvalue.val3, stdvalue.val4);
+    params.tracking_score_threshold = trackingScoreThreshold;
+    rval->ptr = new cv::Ptr<cv::TrackerVit>(cv::TrackerVit::create(params));
+    END_WRAP
+}
+CvStatus* cv_TrackerVit_create_1(
+    Net model, Scalar meanvalue, Scalar stdvalue, float trackingScoreThreshold, TrackerVit* rval
+) {
+    BEGIN_WRAP
+    rval->ptr = new cv::Ptr<cv::TrackerVit>(cv::TrackerVit::create(
+        CVDEREF(model),
+        cv::Scalar(meanvalue.val1, meanvalue.val2, meanvalue.val3, meanvalue.val4),
+        cv::Scalar(stdvalue.val1, stdvalue.val2, stdvalue.val3, stdvalue.val4),
+        trackingScoreThreshold
+    ));
+    END_WRAP
+}
+CvStatus* cv_TrackerVit_init(TrackerVit self, Mat image, CvRect bbox, CvCallback_0 callback) {
+    BEGIN_WRAP
+    auto rect = cv::Rect(bbox.x, bbox.y, bbox.width, bbox.height);
+    (CVDEREF(self))->init(CVDEREF(image), rect);
+    if (callback != nullptr) {
+        callback();
+    }
+    END_WRAP
+}
+CvStatus* cv_TrackerVit_update(
+    TrackerVit self, Mat image, CvRect* boundingBox, bool* rval, CvCallback_0 callback
+) {
+    BEGIN_WRAP
+    cv::Rect bb;
+    *rval = (CVDEREF(self))->update(CVDEREF(image), bb);
+    *boundingBox = {bb.x, bb.y, bb.width, bb.height};
+    if (callback != nullptr) {
+        callback();
+    }
+    END_WRAP
+}
+CvStatus* cv_TrackerVit_getTrackingScore(TrackerVit self, float* rval) {
+    BEGIN_WRAP
+    *rval = (CVDEREF(self))->getTrackingScore();
+    END_WRAP
+}
+void cv_TrackerVit_close(TrackerVitPtr self) {
+    self->ptr->reset();
+    CVD_FREE(self);
+}
+#endif // HAVE_OPENCV_DNN
+
 CvStatus* cv_KalmanFilter_create(
     int dynamParams, int measureParams, int controlParams, int type, KalmanFilter* rval
 ) {

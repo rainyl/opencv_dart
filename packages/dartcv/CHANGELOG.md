@@ -6,6 +6,7 @@
 - new: `dart tool/ffigen.dart` also refreshes `lib/src/web/g`, so one command regenerates both mirrors (`--no-web` skips the web half, `gen_web_bindings.dart --check` reports a stale one).
 - new: `dart run dartcv4:build_wasm` builds the module from an application, straight into its `web/`.
 - new: the module records the version it was built from, and `initDartcv()` warns a mismatch.
+- new: `TrackerVit` (video), the vision-transformer tracker from OpenCV: `create` from an ONNX model path with the `TrackerVit::Params` options, `init` / `update` / `getTrackingScore`, sync and async. It needs the `dnn` module next to `video` in `include_modules`; the model is `object_tracking_vittrack_2023sep.onnx` from opencv_zoo (~700 kB).
 
 ## 2.3.3
 
