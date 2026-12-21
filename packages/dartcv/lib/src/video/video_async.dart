@@ -196,6 +196,39 @@ extension TrackerMILAsync on TrackerMIL {
   }
 }
 
+extension TrackerVitAsync on TrackerVit {
+  Future<void> initAsync(InputArray image, Rect boundingBox) async {
+    cvAssert(boundingBox.x >= 0, "boundingBox.x must be >= 0");
+    cvAssert(boundingBox.y >= 0, "boundingBox.y must be >= 0");
+    cvAssert(
+      boundingBox.right <= image.cols,
+      "boundingBox.right=${boundingBox.right} must be <= image.cols=${image.cols}",
+    );
+    cvAssert(
+      boundingBox.bottom <= image.rows,
+      "boundingBox.bottom=${boundingBox.bottom} must be <= image.rows=${image.rows}",
+    );
+
+    return cvRunAsync0((callback) => cvideo.cv_TrackerVit_init(ref, image.ref, boundingBox.ref, callback), (
+      c,
+    ) {
+      c.complete();
+    });
+  }
+
+  /// Update the tracker, find the new most likely bounding box for the target.
+  /// https://docs.opencv.org/4.x/d0/d0a/classcv_1_1Tracker.html#a92d2012f576e6c06eb2e257d110a6529
+  Future<(bool, Rect)> updateAsync(Mat img) async {
+    final bBox = calloc<cvg.CvRect>();
+    final p = calloc<ffi.Bool>();
+    return cvRunAsync0((callback) => cvideo.cv_TrackerVit_update(ref, img.ref, bBox, p, callback), (c) {
+      final rval = (p.value, Rect.fromPointer(bBox));
+      calloc.free(p);
+      return c.complete(rval);
+    });
+  }
+}
+
 /// KalmanFilter implements a standard Kalman filter http://en.wikipedia.org/wiki/Kalman_filter.
 /// However, you can modify transitionMatrix, controlMatrix, and measurementMatrix
 /// to get an extended Kalman filter functionality.

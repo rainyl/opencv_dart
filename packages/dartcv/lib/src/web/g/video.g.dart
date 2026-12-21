@@ -7,6 +7,7 @@ import 'dart:typed_data';
 import 'package:dartcv4/src/web/ffi.dart' as ffi;
 import 'package:dartcv4/src/web/runtime.dart' as $rt;
 import 'package:dartcv4/src/web/g/types.g.dart' as imp$1;
+import 'package:dartcv4/src/web/g/dnn.g.dart' as imp$2;
 
 typedef BackgroundSubtractorKNNPtr = ffi.Pointer<BackgroundSubtractorKNN>;
 
@@ -14,13 +15,9 @@ typedef BackgroundSubtractorMOG2Ptr = ffi.Pointer<BackgroundSubtractorMOG2>;
 
 typedef CvRect = imp$1.CvRect;
 
-typedef CvSize = imp$1.CvSize;
-
-typedef CvStatus = imp$1.CvStatus;
-
 typedef KalmanFilterPtr = ffi.Pointer<KalmanFilter>;
 
-typedef Mat = imp$1.Mat;
+typedef Net = imp$2.Net;
 
 typedef TermCriteria = imp$1.TermCriteria;
 
@@ -30,11 +27,9 @@ typedef TrackerMILPtr = ffi.Pointer<TrackerMIL>;
 
 typedef TrackerPtr = ffi.Pointer<Tracker>;
 
-typedef VecF32 = imp$1.VecF32;
+typedef TrackerVitPtr = ffi.Pointer<TrackerVit>;
 
 typedef VecPoint2f = imp$1.VecPoint2f;
-
-typedef VecUChar = imp$1.VecUChar;
 
 final class BackgroundSubtractorKNN extends ffi.Struct {
   BackgroundSubtractorKNN.$view(super.$bytes, super.$offset) : super.$view();
@@ -96,13 +91,23 @@ final class TrackerMIL extends ffi.Struct {
   }) => $allocator<TrackerMIL>()..ref.ptr = ptr;
 }
 
-ffi.Pointer<CvStatus> cv_BackgroundSubtractorKNN_apply(
+final class TrackerVit extends ffi.Struct {
+  TrackerVit.$view(super.$bytes, super.$offset) : super.$view();
+  ffi.Pointer<ffi.Void> get ptr => ffi.Pointer<ffi.Void>.fromAddress($u32(0));
+  set ptr(ffi.Pointer<ffi.Void> v) => $su32(0, v.address);
+  static ffi.Pointer<TrackerVit> $allocate(
+    ffi.Allocator $allocator, {
+    required ffi.Pointer<ffi.Void> ptr,
+  }) => $allocator<TrackerVit>()..ref.ptr = ptr;
+}
+
+ffi.Pointer<imp$2.CvStatus> cv_BackgroundSubtractorKNN_apply(
   BackgroundSubtractorKNN self$1,
-  Mat src,
-  Mat dst,
+  imp$2.Mat src,
+  imp$2.Mat dst,
   imp$1.CvCallback_0 callback,
 ) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru(
       $rt.call('cv_BackgroundSubtractorKNN_apply', [
         $rt.i(self$1.ptr.address),
@@ -118,19 +123,19 @@ void cv_BackgroundSubtractorKNN_close(BackgroundSubtractorKNNPtr self$1) {
   $rt.call('cv_BackgroundSubtractorKNN_close', [$rt.i(self$1.address)]);
 }
 
-ffi.Pointer<CvStatus> cv_BackgroundSubtractorKNN_create(ffi.Pointer<BackgroundSubtractorKNN> rval) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+ffi.Pointer<imp$2.CvStatus> cv_BackgroundSubtractorKNN_create(ffi.Pointer<BackgroundSubtractorKNN> rval) {
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru($rt.call('cv_BackgroundSubtractorKNN_create', [$rt.i(rval.address)])),
   );
 }
 
-ffi.Pointer<CvStatus> cv_BackgroundSubtractorKNN_create_1(
+ffi.Pointer<imp$2.CvStatus> cv_BackgroundSubtractorKNN_create_1(
   int history,
   double dist2Threshold,
   bool detectShadows,
   ffi.Pointer<BackgroundSubtractorKNN> rval,
 ) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru(
       $rt.call('cv_BackgroundSubtractorKNN_create_1', [
         $rt.i(history),
@@ -142,13 +147,13 @@ ffi.Pointer<CvStatus> cv_BackgroundSubtractorKNN_create_1(
   );
 }
 
-ffi.Pointer<CvStatus> cv_BackgroundSubtractorMOG2_apply(
+ffi.Pointer<imp$2.CvStatus> cv_BackgroundSubtractorMOG2_apply(
   BackgroundSubtractorMOG2 self$1,
-  Mat src,
-  Mat dst,
+  imp$2.Mat src,
+  imp$2.Mat dst,
   imp$1.CvCallback_0 callback,
 ) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru(
       $rt.call('cv_BackgroundSubtractorMOG2_apply', [
         $rt.i(self$1.ptr.address),
@@ -164,19 +169,19 @@ void cv_BackgroundSubtractorMOG2_close(BackgroundSubtractorMOG2Ptr self$1) {
   $rt.call('cv_BackgroundSubtractorMOG2_close', [$rt.i(self$1.address)]);
 }
 
-ffi.Pointer<CvStatus> cv_BackgroundSubtractorMOG2_create(ffi.Pointer<BackgroundSubtractorMOG2> rval) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+ffi.Pointer<imp$2.CvStatus> cv_BackgroundSubtractorMOG2_create(ffi.Pointer<BackgroundSubtractorMOG2> rval) {
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru($rt.call('cv_BackgroundSubtractorMOG2_create', [$rt.i(rval.address)])),
   );
 }
 
-ffi.Pointer<CvStatus> cv_BackgroundSubtractorMOG2_create_1(
+ffi.Pointer<imp$2.CvStatus> cv_BackgroundSubtractorMOG2_create_1(
   int history,
   double varThreshold,
   bool detectShadows,
   ffi.Pointer<BackgroundSubtractorMOG2> rval,
 ) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru(
       $rt.call('cv_BackgroundSubtractorMOG2_create_1', [
         $rt.i(history),
@@ -192,13 +197,13 @@ void cv_KalmanFilter_close(KalmanFilterPtr self$1) {
   $rt.call('cv_KalmanFilter_close', [$rt.i(self$1.address)]);
 }
 
-ffi.Pointer<CvStatus> cv_KalmanFilter_correct(
+ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_correct(
   KalmanFilter self$1,
-  Mat measurement,
-  ffi.Pointer<Mat> rval,
+  imp$2.Mat measurement,
+  ffi.Pointer<imp$2.Mat> rval,
   imp$1.CvCallback_0 callback,
 ) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru(
       $rt.call('cv_KalmanFilter_correct', [
         $rt.i(self$1.ptr.address),
@@ -210,14 +215,14 @@ ffi.Pointer<CvStatus> cv_KalmanFilter_correct(
   );
 }
 
-ffi.Pointer<CvStatus> cv_KalmanFilter_create(
+ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_create(
   int dynamParams,
   int measureParams,
   int controlParams,
   int type,
   ffi.Pointer<KalmanFilter> rval,
 ) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru(
       $rt.call('cv_KalmanFilter_create', [
         $rt.i(dynamParams),
@@ -230,109 +235,130 @@ ffi.Pointer<CvStatus> cv_KalmanFilter_create(
   );
 }
 
-ffi.Pointer<CvStatus> cv_KalmanFilter_get_controlMatrix(KalmanFilter self$1, ffi.Pointer<Mat> rval) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_get_controlMatrix(
+  KalmanFilter self$1,
+  ffi.Pointer<imp$2.Mat> rval,
+) {
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru($rt.call('cv_KalmanFilter_get_controlMatrix', [$rt.i(self$1.ptr.address), $rt.i(rval.address)])),
   );
 }
 
-ffi.Pointer<CvStatus> cv_KalmanFilter_get_errorCovPost(KalmanFilter self$1, ffi.Pointer<Mat> rval) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_get_errorCovPost(
+  KalmanFilter self$1,
+  ffi.Pointer<imp$2.Mat> rval,
+) {
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru($rt.call('cv_KalmanFilter_get_errorCovPost', [$rt.i(self$1.ptr.address), $rt.i(rval.address)])),
   );
 }
 
-ffi.Pointer<CvStatus> cv_KalmanFilter_get_errorCovPre(KalmanFilter self$1, ffi.Pointer<Mat> rval) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_get_errorCovPre(
+  KalmanFilter self$1,
+  ffi.Pointer<imp$2.Mat> rval,
+) {
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru($rt.call('cv_KalmanFilter_get_errorCovPre', [$rt.i(self$1.ptr.address), $rt.i(rval.address)])),
   );
 }
 
-ffi.Pointer<CvStatus> cv_KalmanFilter_get_gain(KalmanFilter self$1, ffi.Pointer<Mat> rval) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_get_gain(KalmanFilter self$1, ffi.Pointer<imp$2.Mat> rval) {
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru($rt.call('cv_KalmanFilter_get_gain', [$rt.i(self$1.ptr.address), $rt.i(rval.address)])),
   );
 }
 
-ffi.Pointer<CvStatus> cv_KalmanFilter_get_measurementMatrix(KalmanFilter self$1, ffi.Pointer<Mat> rval) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_get_measurementMatrix(
+  KalmanFilter self$1,
+  ffi.Pointer<imp$2.Mat> rval,
+) {
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru(
       $rt.call('cv_KalmanFilter_get_measurementMatrix', [$rt.i(self$1.ptr.address), $rt.i(rval.address)]),
     ),
   );
 }
 
-ffi.Pointer<CvStatus> cv_KalmanFilter_get_measurementNoiseCov(KalmanFilter self$1, ffi.Pointer<Mat> rval) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_get_measurementNoiseCov(
+  KalmanFilter self$1,
+  ffi.Pointer<imp$2.Mat> rval,
+) {
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru(
       $rt.call('cv_KalmanFilter_get_measurementNoiseCov', [$rt.i(self$1.ptr.address), $rt.i(rval.address)]),
     ),
   );
 }
 
-ffi.Pointer<CvStatus> cv_KalmanFilter_get_processNoiseCov(KalmanFilter self$1, ffi.Pointer<Mat> rval) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_get_processNoiseCov(
+  KalmanFilter self$1,
+  ffi.Pointer<imp$2.Mat> rval,
+) {
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru($rt.call('cv_KalmanFilter_get_processNoiseCov', [$rt.i(self$1.ptr.address), $rt.i(rval.address)])),
   );
 }
 
-ffi.Pointer<CvStatus> cv_KalmanFilter_get_statePost(KalmanFilter self$1, ffi.Pointer<Mat> rval) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_get_statePost(KalmanFilter self$1, ffi.Pointer<imp$2.Mat> rval) {
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru($rt.call('cv_KalmanFilter_get_statePost', [$rt.i(self$1.ptr.address), $rt.i(rval.address)])),
   );
 }
 
-ffi.Pointer<CvStatus> cv_KalmanFilter_get_statePre(KalmanFilter self$1, ffi.Pointer<Mat> rval) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_get_statePre(KalmanFilter self$1, ffi.Pointer<imp$2.Mat> rval) {
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru($rt.call('cv_KalmanFilter_get_statePre', [$rt.i(self$1.ptr.address), $rt.i(rval.address)])),
   );
 }
 
-ffi.Pointer<CvStatus> cv_KalmanFilter_get_temp1(KalmanFilter self$1, ffi.Pointer<Mat> rval) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_get_temp1(KalmanFilter self$1, ffi.Pointer<imp$2.Mat> rval) {
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru($rt.call('cv_KalmanFilter_get_temp1', [$rt.i(self$1.ptr.address), $rt.i(rval.address)])),
   );
 }
 
-ffi.Pointer<CvStatus> cv_KalmanFilter_get_temp2(KalmanFilter self$1, ffi.Pointer<Mat> rval) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_get_temp2(KalmanFilter self$1, ffi.Pointer<imp$2.Mat> rval) {
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru($rt.call('cv_KalmanFilter_get_temp2', [$rt.i(self$1.ptr.address), $rt.i(rval.address)])),
   );
 }
 
-ffi.Pointer<CvStatus> cv_KalmanFilter_get_temp3(KalmanFilter self$1, ffi.Pointer<Mat> rval) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_get_temp3(KalmanFilter self$1, ffi.Pointer<imp$2.Mat> rval) {
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru($rt.call('cv_KalmanFilter_get_temp3', [$rt.i(self$1.ptr.address), $rt.i(rval.address)])),
   );
 }
 
-ffi.Pointer<CvStatus> cv_KalmanFilter_get_temp4(KalmanFilter self$1, ffi.Pointer<Mat> rval) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_get_temp4(KalmanFilter self$1, ffi.Pointer<imp$2.Mat> rval) {
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru($rt.call('cv_KalmanFilter_get_temp4', [$rt.i(self$1.ptr.address), $rt.i(rval.address)])),
   );
 }
 
-ffi.Pointer<CvStatus> cv_KalmanFilter_get_temp5(KalmanFilter self$1, ffi.Pointer<Mat> rval) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_get_temp5(KalmanFilter self$1, ffi.Pointer<imp$2.Mat> rval) {
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru($rt.call('cv_KalmanFilter_get_temp5', [$rt.i(self$1.ptr.address), $rt.i(rval.address)])),
   );
 }
 
-ffi.Pointer<CvStatus> cv_KalmanFilter_get_transitionMatrix(KalmanFilter self$1, ffi.Pointer<Mat> rval) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_get_transitionMatrix(
+  KalmanFilter self$1,
+  ffi.Pointer<imp$2.Mat> rval,
+) {
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru(
       $rt.call('cv_KalmanFilter_get_transitionMatrix', [$rt.i(self$1.ptr.address), $rt.i(rval.address)]),
     ),
   );
 }
 
-ffi.Pointer<CvStatus> cv_KalmanFilter_init(
+ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_init(
   KalmanFilter self$1,
   int dynamParams,
   int measureParams,
   imp$1.CvCallback_0 callback,
 ) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru(
       $rt.call('cv_KalmanFilter_init', [
         $rt.i(self$1.ptr.address),
@@ -344,7 +370,7 @@ ffi.Pointer<CvStatus> cv_KalmanFilter_init(
   );
 }
 
-ffi.Pointer<CvStatus> cv_KalmanFilter_init_1(
+ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_init_1(
   KalmanFilter self$1,
   int dynamParams,
   int measureParams,
@@ -352,7 +378,7 @@ ffi.Pointer<CvStatus> cv_KalmanFilter_init_1(
   int type,
   imp$1.CvCallback_0 callback,
 ) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru(
       $rt.call('cv_KalmanFilter_init_1', [
         $rt.i(self$1.ptr.address),
@@ -366,12 +392,12 @@ ffi.Pointer<CvStatus> cv_KalmanFilter_init_1(
   );
 }
 
-ffi.Pointer<CvStatus> cv_KalmanFilter_predict(
+ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_predict(
   KalmanFilter self$1,
-  ffi.Pointer<Mat> rval,
+  ffi.Pointer<imp$2.Mat> rval,
   imp$1.CvCallback_0 callback,
 ) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru(
       $rt.call('cv_KalmanFilter_predict', [
         $rt.i(self$1.ptr.address),
@@ -382,13 +408,13 @@ ffi.Pointer<CvStatus> cv_KalmanFilter_predict(
   );
 }
 
-ffi.Pointer<CvStatus> cv_KalmanFilter_predict_1(
+ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_predict_1(
   KalmanFilter self$1,
-  Mat control,
-  ffi.Pointer<Mat> rval,
+  imp$2.Mat control,
+  ffi.Pointer<imp$2.Mat> rval,
   imp$1.CvCallback_0 callback,
 ) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru(
       $rt.call('cv_KalmanFilter_predict_1', [
         $rt.i(self$1.ptr.address),
@@ -400,8 +426,8 @@ ffi.Pointer<CvStatus> cv_KalmanFilter_predict_1(
   );
 }
 
-ffi.Pointer<CvStatus> cv_KalmanFilter_set_controlMatrix(KalmanFilter self$1, Mat controlMatrix) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_set_controlMatrix(KalmanFilter self$1, imp$2.Mat controlMatrix) {
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru(
       $rt.call('cv_KalmanFilter_set_controlMatrix', [
         $rt.i(self$1.ptr.address),
@@ -411,8 +437,8 @@ ffi.Pointer<CvStatus> cv_KalmanFilter_set_controlMatrix(KalmanFilter self$1, Mat
   );
 }
 
-ffi.Pointer<CvStatus> cv_KalmanFilter_set_errorCovPost(KalmanFilter self$1, Mat errorCovPost) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_set_errorCovPost(KalmanFilter self$1, imp$2.Mat errorCovPost) {
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru(
       $rt.call('cv_KalmanFilter_set_errorCovPost', [
         $rt.i(self$1.ptr.address),
@@ -422,8 +448,8 @@ ffi.Pointer<CvStatus> cv_KalmanFilter_set_errorCovPost(KalmanFilter self$1, Mat 
   );
 }
 
-ffi.Pointer<CvStatus> cv_KalmanFilter_set_errorCovPre(KalmanFilter self$1, Mat errorCovPre) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_set_errorCovPre(KalmanFilter self$1, imp$2.Mat errorCovPre) {
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru(
       $rt.call('cv_KalmanFilter_set_errorCovPre', [
         $rt.i(self$1.ptr.address),
@@ -433,14 +459,17 @@ ffi.Pointer<CvStatus> cv_KalmanFilter_set_errorCovPre(KalmanFilter self$1, Mat e
   );
 }
 
-ffi.Pointer<CvStatus> cv_KalmanFilter_set_gain(KalmanFilter self$1, Mat gain) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_set_gain(KalmanFilter self$1, imp$2.Mat gain) {
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru($rt.call('cv_KalmanFilter_set_gain', [$rt.i(self$1.ptr.address), $rt.i(gain.ptr.address)])),
   );
 }
 
-ffi.Pointer<CvStatus> cv_KalmanFilter_set_measurementMatrix(KalmanFilter self$1, Mat measurementMatrix) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_set_measurementMatrix(
+  KalmanFilter self$1,
+  imp$2.Mat measurementMatrix,
+) {
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru(
       $rt.call('cv_KalmanFilter_set_measurementMatrix', [
         $rt.i(self$1.ptr.address),
@@ -450,8 +479,11 @@ ffi.Pointer<CvStatus> cv_KalmanFilter_set_measurementMatrix(KalmanFilter self$1,
   );
 }
 
-ffi.Pointer<CvStatus> cv_KalmanFilter_set_measurementNoiseCov(KalmanFilter self$1, Mat measurementNoiseCov) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_set_measurementNoiseCov(
+  KalmanFilter self$1,
+  imp$2.Mat measurementNoiseCov,
+) {
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru(
       $rt.call('cv_KalmanFilter_set_measurementNoiseCov', [
         $rt.i(self$1.ptr.address),
@@ -461,8 +493,11 @@ ffi.Pointer<CvStatus> cv_KalmanFilter_set_measurementNoiseCov(KalmanFilter self$
   );
 }
 
-ffi.Pointer<CvStatus> cv_KalmanFilter_set_processNoiseCov(KalmanFilter self$1, Mat processNoiseCov) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_set_processNoiseCov(
+  KalmanFilter self$1,
+  imp$2.Mat processNoiseCov,
+) {
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru(
       $rt.call('cv_KalmanFilter_set_processNoiseCov', [
         $rt.i(self$1.ptr.address),
@@ -472,24 +507,27 @@ ffi.Pointer<CvStatus> cv_KalmanFilter_set_processNoiseCov(KalmanFilter self$1, M
   );
 }
 
-ffi.Pointer<CvStatus> cv_KalmanFilter_set_statePost(KalmanFilter self$1, Mat statePost) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_set_statePost(KalmanFilter self$1, imp$2.Mat statePost) {
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru(
       $rt.call('cv_KalmanFilter_set_statePost', [$rt.i(self$1.ptr.address), $rt.i(statePost.ptr.address)]),
     ),
   );
 }
 
-ffi.Pointer<CvStatus> cv_KalmanFilter_set_statePre(KalmanFilter self$1, Mat statePre) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_set_statePre(KalmanFilter self$1, imp$2.Mat statePre) {
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru(
       $rt.call('cv_KalmanFilter_set_statePre', [$rt.i(self$1.ptr.address), $rt.i(statePre.ptr.address)]),
     ),
   );
 }
 
-ffi.Pointer<CvStatus> cv_KalmanFilter_set_transitionMatrix(KalmanFilter self$1, Mat transitionMatrix) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+ffi.Pointer<imp$2.CvStatus> cv_KalmanFilter_set_transitionMatrix(
+  KalmanFilter self$1,
+  imp$2.Mat transitionMatrix,
+) {
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru(
       $rt.call('cv_KalmanFilter_set_transitionMatrix', [
         $rt.i(self$1.ptr.address),
@@ -503,19 +541,21 @@ void cv_TrackerMIL_close(TrackerMILPtr self$1) {
   $rt.call('cv_TrackerMIL_close', [$rt.i(self$1.address)]);
 }
 
-ffi.Pointer<CvStatus> cv_TrackerMIL_create(ffi.Pointer<TrackerMIL> rval) {
-  return ffi.Pointer<CvStatus>.fromAddress($rt.ru($rt.call('cv_TrackerMIL_create', [$rt.i(rval.address)])));
+ffi.Pointer<imp$2.CvStatus> cv_TrackerMIL_create(ffi.Pointer<TrackerMIL> rval) {
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
+    $rt.ru($rt.call('cv_TrackerMIL_create', [$rt.i(rval.address)])),
+  );
 }
 
-ffi.Pointer<CvStatus> cv_TrackerMIL_init(
+ffi.Pointer<imp$2.CvStatus> cv_TrackerMIL_init(
   TrackerMIL self$1,
-  Mat image,
+  imp$2.Mat image,
   CvRect bbox,
   imp$1.CvCallback_0 callback,
 ) {
   final $t2 = ffi.$copyToWasm($rt.scratch(16), bbox, 16);
   try {
-    return ffi.Pointer<CvStatus>.fromAddress(
+    return ffi.Pointer<imp$2.CvStatus>.fromAddress(
       $rt.ru(
         $rt.call('cv_TrackerMIL_init', [
           $rt.i(self$1.ptr.address),
@@ -530,14 +570,14 @@ ffi.Pointer<CvStatus> cv_TrackerMIL_init(
   }
 }
 
-ffi.Pointer<CvStatus> cv_TrackerMIL_update(
+ffi.Pointer<imp$2.CvStatus> cv_TrackerMIL_update(
   TrackerMIL self$1,
-  Mat image,
+  imp$2.Mat image,
   ffi.Pointer<CvRect> boundingBox,
   ffi.Pointer<ffi.Bool> rval,
   imp$1.CvCallback_0 callback,
 ) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru(
       $rt.call('cv_TrackerMIL_update', [
         $rt.i(self$1.ptr.address),
@@ -550,10 +590,121 @@ ffi.Pointer<CvStatus> cv_TrackerMIL_update(
   );
 }
 
-ffi.Pointer<CvStatus> cv_calcOpticalFlowFarneback(
-  Mat prevImg,
-  Mat nextImg,
-  Mat flow,
+void cv_TrackerVit_close(TrackerVitPtr self$1) {
+  $rt.call('cv_TrackerVit_close', [$rt.i(self$1.address)]);
+}
+
+ffi.Pointer<imp$2.CvStatus> cv_TrackerVit_create(
+  ffi.Pointer<ffi.Char> model,
+  int backend,
+  int target,
+  imp$2.Scalar meanvalue,
+  imp$2.Scalar stdvalue,
+  double trackingScoreThreshold,
+  ffi.Pointer<TrackerVit> rval,
+) {
+  final $t3 = ffi.$copyToWasm($rt.scratch(32), meanvalue, 32);
+  final $t4 = ffi.$copyToWasm($rt.scratch(32), stdvalue, 32);
+  try {
+    return ffi.Pointer<imp$2.CvStatus>.fromAddress(
+      $rt.ru(
+        $rt.call('cv_TrackerVit_create', [
+          $rt.i(model.address),
+          $rt.i(backend),
+          $rt.i(target),
+          $rt.i($t3),
+          $rt.i($t4),
+          $rt.d(trackingScoreThreshold),
+          $rt.i(rval.address),
+        ]),
+      ),
+    );
+  } finally {
+    $rt.releaseScratch($t3, 32);
+    $rt.releaseScratch($t4, 32);
+  }
+}
+
+ffi.Pointer<imp$2.CvStatus> cv_TrackerVit_create_1(
+  Net model,
+  imp$2.Scalar meanvalue,
+  imp$2.Scalar stdvalue,
+  double trackingScoreThreshold,
+  ffi.Pointer<TrackerVit> rval,
+) {
+  final $t1 = ffi.$copyToWasm($rt.scratch(32), meanvalue, 32);
+  final $t2 = ffi.$copyToWasm($rt.scratch(32), stdvalue, 32);
+  try {
+    return ffi.Pointer<imp$2.CvStatus>.fromAddress(
+      $rt.ru(
+        $rt.call('cv_TrackerVit_create_1', [
+          $rt.i(model.ptr.address),
+          $rt.i($t1),
+          $rt.i($t2),
+          $rt.d(trackingScoreThreshold),
+          $rt.i(rval.address),
+        ]),
+      ),
+    );
+  } finally {
+    $rt.releaseScratch($t1, 32);
+    $rt.releaseScratch($t2, 32);
+  }
+}
+
+ffi.Pointer<imp$2.CvStatus> cv_TrackerVit_getTrackingScore(TrackerVit self$1, ffi.Pointer<ffi.Float> rval) {
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
+    $rt.ru($rt.call('cv_TrackerVit_getTrackingScore', [$rt.i(self$1.ptr.address), $rt.i(rval.address)])),
+  );
+}
+
+ffi.Pointer<imp$2.CvStatus> cv_TrackerVit_init(
+  TrackerVit self$1,
+  imp$2.Mat image,
+  CvRect bbox,
+  imp$1.CvCallback_0 callback,
+) {
+  final $t2 = ffi.$copyToWasm($rt.scratch(16), bbox, 16);
+  try {
+    return ffi.Pointer<imp$2.CvStatus>.fromAddress(
+      $rt.ru(
+        $rt.call('cv_TrackerVit_init', [
+          $rt.i(self$1.ptr.address),
+          $rt.i(image.ptr.address),
+          $rt.i($t2),
+          $rt.i(callback.address),
+        ]),
+      ),
+    );
+  } finally {
+    $rt.releaseScratch($t2, 16);
+  }
+}
+
+ffi.Pointer<imp$2.CvStatus> cv_TrackerVit_update(
+  TrackerVit self$1,
+  imp$2.Mat image,
+  ffi.Pointer<CvRect> boundingBox,
+  ffi.Pointer<ffi.Bool> rval,
+  imp$1.CvCallback_0 callback,
+) {
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
+    $rt.ru(
+      $rt.call('cv_TrackerVit_update', [
+        $rt.i(self$1.ptr.address),
+        $rt.i(image.ptr.address),
+        $rt.i(boundingBox.address),
+        $rt.i(rval.address),
+        $rt.i(callback.address),
+      ]),
+    ),
+  );
+}
+
+ffi.Pointer<imp$2.CvStatus> cv_calcOpticalFlowFarneback(
+  imp$2.Mat prevImg,
+  imp$2.Mat nextImg,
+  imp$2.Mat flow,
   double pyrScale,
   int levels,
   int winsize,
@@ -563,7 +714,7 @@ ffi.Pointer<CvStatus> cv_calcOpticalFlowFarneback(
   int flags,
   imp$1.CvCallback_0 callback,
 ) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru(
       $rt.call('cv_calcOpticalFlowFarneback', [
         $rt.i(prevImg.ptr.address),
@@ -582,16 +733,16 @@ ffi.Pointer<CvStatus> cv_calcOpticalFlowFarneback(
   );
 }
 
-ffi.Pointer<CvStatus> cv_calcOpticalFlowPyrLK(
-  Mat prevImg,
-  Mat nextImg,
+ffi.Pointer<imp$2.CvStatus> cv_calcOpticalFlowPyrLK(
+  imp$2.Mat prevImg,
+  imp$2.Mat nextImg,
   VecPoint2f prevPts,
   ffi.Pointer<VecPoint2f> nextPts,
-  ffi.Pointer<VecUChar> status,
-  ffi.Pointer<VecF32> err,
+  ffi.Pointer<imp$2.VecUChar> status,
+  ffi.Pointer<imp$2.VecF32> err,
   imp$1.CvCallback_0 callback,
 ) {
-  return ffi.Pointer<CvStatus>.fromAddress(
+  return ffi.Pointer<imp$2.CvStatus>.fromAddress(
     $rt.ru(
       $rt.call('cv_calcOpticalFlowPyrLK', [
         $rt.i(prevImg.ptr.address),
@@ -606,14 +757,14 @@ ffi.Pointer<CvStatus> cv_calcOpticalFlowPyrLK(
   );
 }
 
-ffi.Pointer<CvStatus> cv_calcOpticalFlowPyrLK_1(
-  Mat prevImg,
-  Mat nextImg,
+ffi.Pointer<imp$2.CvStatus> cv_calcOpticalFlowPyrLK_1(
+  imp$2.Mat prevImg,
+  imp$2.Mat nextImg,
   VecPoint2f prevPts,
   ffi.Pointer<VecPoint2f> nextPts,
-  ffi.Pointer<VecUChar> status,
-  ffi.Pointer<VecF32> err,
-  CvSize winSize,
+  ffi.Pointer<imp$2.VecUChar> status,
+  ffi.Pointer<imp$2.VecF32> err,
+  imp$2.CvSize winSize,
   int maxLevel,
   TermCriteria criteria,
   int flags,
@@ -623,7 +774,7 @@ ffi.Pointer<CvStatus> cv_calcOpticalFlowPyrLK_1(
   final $t6 = ffi.$copyToWasm($rt.scratch(8), winSize, 8);
   final $t8 = ffi.$copyToWasm($rt.scratch(16), criteria, 16);
   try {
-    return ffi.Pointer<CvStatus>.fromAddress(
+    return ffi.Pointer<imp$2.CvStatus>.fromAddress(
       $rt.ru(
         $rt.call('cv_calcOpticalFlowPyrLK_1', [
           $rt.i(prevImg.ptr.address),
@@ -647,20 +798,20 @@ ffi.Pointer<CvStatus> cv_calcOpticalFlowPyrLK_1(
   }
 }
 
-ffi.Pointer<CvStatus> cv_findTransformECC(
-  Mat templateImage,
-  Mat inputImage,
-  Mat warpMatrix,
+ffi.Pointer<imp$2.CvStatus> cv_findTransformECC(
+  imp$2.Mat templateImage,
+  imp$2.Mat inputImage,
+  imp$2.Mat warpMatrix,
   int motionType,
   TermCriteria criteria,
-  Mat inputMask,
+  imp$2.Mat inputMask,
   int gaussFiltSize,
   ffi.Pointer<ffi.Double> rval,
   imp$1.CvCallback_0 callback,
 ) {
   final $t4 = ffi.$copyToWasm($rt.scratch(16), criteria, 16);
   try {
-    return ffi.Pointer<CvStatus>.fromAddress(
+    return ffi.Pointer<imp$2.CvStatus>.fromAddress(
       $rt.ru(
         $rt.call('cv_findTransformECC', [
           $rt.i(templateImage.ptr.address),
@@ -694,6 +845,8 @@ class _SymbolAddresses {
       ffi.Pointer.fromAddress($rt.addressOf('cv_KalmanFilter_close', 'vi'));
   ffi.Pointer<ffi.NativeFunction<ffi.Void Function(TrackerMILPtr)>> get cv_TrackerMIL_close =>
       ffi.Pointer.fromAddress($rt.addressOf('cv_TrackerMIL_close', 'vi'));
+  ffi.Pointer<ffi.NativeFunction<ffi.Void Function(TrackerVitPtr)>> get cv_TrackerVit_close =>
+      ffi.Pointer.fromAddress($rt.addressOf('cv_TrackerVit_close', 'vi'));
 }
 
 void $registerTypes() {
@@ -703,4 +856,5 @@ void $registerTypes() {
   ffi.$registerStruct<Tracker>(4, 4, Tracker.$view);
   ffi.$registerStruct<TrackerGOTURN>(4, 4, TrackerGOTURN.$view);
   ffi.$registerStruct<TrackerMIL>(4, 4, TrackerMIL.$view);
+  ffi.$registerStruct<TrackerVit>(4, 4, TrackerVit.$view);
 }

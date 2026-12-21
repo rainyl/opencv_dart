@@ -12,7 +12,21 @@
 #include "dartcv/core/types.h"
 
 #ifdef __cplusplus
+#include <opencv2/opencv_modules.hpp>
 #include <opencv2/video.hpp>
+#endif
+
+// cv::TrackerVit only works when OpenCV is built with dnn: OpenCV implements it
+// under HAVE_OPENCV_DNN (modules/video/src/tracking/tracker_vit.cpp), and the
+// create(const dnn::Net&, ...) overload is only declared then. So the TrackerVit
+// wrappers are compiled under HAVE_OPENCV_DNN too. ffigen parses this header as
+// C, where they are always declared.
+#if !defined(__cplusplus) || defined(HAVE_OPENCV_DNN)
+#define CVD_VIDEO_TRACKER_VIT
+#include "dartcv/dnn/dnn.h"
+#endif
+
+#ifdef __cplusplus
 extern "C" {
 #endif
 
@@ -22,6 +36,7 @@ CVD_TYPEDEF(cv::Ptr<cv::BackgroundSubtractorKNN>, BackgroundSubtractorKNN);
 CVD_TYPEDEF(cv::Ptr<cv::Tracker>, Tracker);
 CVD_TYPEDEF(cv::Ptr<cv::TrackerMIL>, TrackerMIL);
 CVD_TYPEDEF(cv::Ptr<cv::TrackerGOTURN>, TrackerGOTURN);
+CVD_TYPEDEF(cv::Ptr<cv::TrackerVit>, TrackerVit);
 CVD_TYPEDEF(cv::KalmanFilter, KalmanFilter);
 #else
 CVD_TYPEDEF(void, BackgroundSubtractorMOG2);
@@ -29,6 +44,7 @@ CVD_TYPEDEF(void, BackgroundSubtractorKNN);
 CVD_TYPEDEF(void, Tracker);
 CVD_TYPEDEF(void, TrackerMIL);
 CVD_TYPEDEF(void, TrackerGOTURN);
+CVD_TYPEDEF(void, TrackerVit);
 CVD_TYPEDEF(void, KalmanFilter);
 #endif
 
@@ -105,6 +121,27 @@ CvStatus* cv_TrackerMIL_update(
     TrackerMIL self, Mat image, CvRect* boundingBox, bool* rval, CvCallback_0 callback
 );
 void cv_TrackerMIL_close(TrackerMILPtr self);
+
+#ifdef CVD_VIDEO_TRACKER_VIT
+CvStatus* cv_TrackerVit_create(
+    const char* model,
+    int backend,
+    int target,
+    Scalar meanvalue,
+    Scalar stdvalue,
+    float trackingScoreThreshold,
+    TrackerVit* rval
+);
+CvStatus* cv_TrackerVit_create_1(
+    Net model, Scalar meanvalue, Scalar stdvalue, float trackingScoreThreshold, TrackerVit* rval
+);
+CvStatus* cv_TrackerVit_init(TrackerVit self, Mat image, CvRect bbox, CvCallback_0 callback);
+CvStatus* cv_TrackerVit_update(
+    TrackerVit self, Mat image, CvRect* boundingBox, bool* rval, CvCallback_0 callback
+);
+CvStatus* cv_TrackerVit_getTrackingScore(TrackerVit self, float* rval);
+void cv_TrackerVit_close(TrackerVitPtr self);
+#endif // CVD_VIDEO_TRACKER_VIT
 
 CvStatus* cv_KalmanFilter_create(
     int dynamParams, int measureParams, int controlParams, int type, KalmanFilter* rval
