@@ -442,6 +442,19 @@ array([[[  0,   1,   2], [  3,   4,   5], [  6,   7,   8]],
     expect(mat2.size, [50, 100, 3]);
   });
 
+  test('Mat.reshapeTo keeps VecI32 alive under GC pressure', () {
+    final mat0 = cv.Mat.ones(200, 100, cv.MatType.CV_8UC3);
+    addTearDown(mat0.dispose);
+    for (var i = 0; i < 200; i++) {
+      // Allocate short-lived Dart lists to encourage GC between native calls (#481).
+      final noise = List<int>.filled(1024, i);
+      final mat2 = mat0.reshapeTo(4, [50, 100, 3]);
+      expect(mat2.size, [50, 100, 3]);
+      expect(noise.length, 1024);
+      mat2.dispose();
+    }
+  });
+
   test('Mat Region row col', () {
     final mat0 = cv.Mat.ones(200, 110, cv.MatType.CV_8UC3);
     final mat1 = mat0.region(cv.Rect(10, 10, 100, 100));

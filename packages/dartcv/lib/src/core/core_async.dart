@@ -1311,9 +1311,15 @@ Future<Mat> transposeAsync(InputArray src, {OutputArray? dst}) async {
 /// https://docs.opencv.org/master/d2/de8/group__core__array.html#ga46630ed6c0ea6254a35f447289bd7404
 Future<Mat> transposeNDAsync(InputArray src, List<int> order, {OutputArray? dst}) async {
   dst ??= Mat.empty();
-  return cvRunAsync0((callback) => ccore.cv_transposeND(src.ref, dst!.ref, order.i32.ref, callback), (c) {
-    return c.complete(dst);
-  });
+  final orderVec = order.i32;
+  try {
+    return await cvRunAsync0(
+      (callback) => ccore.cv_transposeND(src.ref, dst!.ref, orderVec.ref, callback),
+      (c) => c.complete(dst),
+    );
+  } finally {
+    orderVec.dispose();
+  }
 }
 
 /// Pow raises every array element to a power.
