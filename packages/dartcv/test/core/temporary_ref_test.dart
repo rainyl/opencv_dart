@@ -10,13 +10,16 @@ import 'dart:io';
 import 'package:test/test.dart';
 
 /// `.ref` taken from a wrapper that is built inside the argument expression
-/// itself: `Point(0, 0).ref`, `toSize().ref`, `warpAffine(src, m, (w, h).cvd.ref)`.
+/// itself: `Point(0, 0).ref`, `toSize().ref`, `warpAffine(src, m, (w, h).cvd.ref)`,
+/// or `List` -> `Vec*` extension getters such as `newshape.i32.ref` (#464, #481).
 ///
-/// Only the first alternative is needed for the call/getter forms (`toSize()`
-/// and friends all end in `)`), the second catches the record extensions whose
-/// only job is to build a wrapper. `..ref` cascades are excluded on purpose:
+/// The first alternative matches call forms (`toSize()` and friends all end in
+/// `)`), the second catches the record/list extensions whose only job is to
+/// allocate a wrapper. `..ref` cascades are excluded on purpose:
 /// `calloc<CvPoint>()..ref.x = 0` derefs the pointer that was just allocated.
-final temporaryRef = RegExp(r'\)\s*\.(?!\.)ref\b|\.cvd\s*\.ref\b');
+final temporaryRef = RegExp(
+  r'\)\s*\.(?!\.)ref\b|\.(?:cvd|u8|i8|u16|i16|i32|f16|f32|f64|vecUChar|vecChar|vecVecChar)\s*\.ref\b',
+);
 
 /// Opt-out marker for a line whose `.ref` receiver is known to stay alive
 /// (a named local or a parameter), e.g. `// ref-ok: val is a parameter`.
@@ -58,16 +61,41 @@ void main() {
           '''
 Found ${offenders.length} temporary wrapper `.ref` receiver(s) in lib/src.
 A GC can run the temporary's NativeFinalizer before the native call copies the
-struct, so the call reads freed memory (#464). Pass the Dart-heap struct that
-represents the same value instead:
+struct, so the call reads freed memory (#464, #481). Pass the Dart-heap struct
+that represents the same value instead:
   (int, int)              -> (w, h).cvdRef        // CvSize
   (int, int)              -> (x, y).pointRef     // CvPoint
   (int, int, double)      -> (type, n, eps).cvdRef // TermCriteria
+For `Vec` extension getters (`.i32.ref`, `.f32.ref`, `.u8.ref`, etc.), bind the
+wrapper to a named local and dispose it in a `try / finally` block.
 If the receiver is a named local or a parameter and therefore stays alive for
 the whole call, mark that line with `// $refOkMarker <reason>`.
 
 ${offenders.join('\n')}
 ''',
     );
+  });
+
+  test('temporaryRef matches temporary wrapper patterns and skips safe ones', () {
+    const flagged = [
+      'newshape.i32.ref',
+      'order.f32.ref',
+      'bytes.u8.ref',
+      'names.vecVecChar.ref',
+      '(w, h).cvd.ref',
+      'toPoint().ref',
+    ];
+    for (final sample in flagged) {
+      expect(temporaryRef.hasMatch(sample), isTrue, reason: 'expected match for: $sample');
+    }
+
+    const safe = [
+      'shape.ref',
+      'orderVec.ref',
+      'calloc<CvPoint>()..ref.x = 0',
+    ];
+    for (final sample in safe) {
+      expect(temporaryRef.hasMatch(sample), isFalse, reason: 'unexpected match for: $sample');
+    }
   });
 }

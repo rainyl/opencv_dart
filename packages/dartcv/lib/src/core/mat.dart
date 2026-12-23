@@ -1352,7 +1352,12 @@ class Mat extends CvStruct<cvg.Mat> {
   /// https://docs.opencv.org/4.x/d3/d63/classcv_1_1Mat.html#ab2e41a510891e548f744832cf9b8ab89
   Mat reshapeTo(int cn, List<int> newshape) {
     final dst = Mat.empty();
-    cvRun(() => ccore.cv_Mat_reshape_1(ref, cn, newshape.i32.ref, dst.ptr, ffi.nullptr));
+    final shape = newshape.i32;
+    try {
+      cvRun(() => ccore.cv_Mat_reshape_1(ref, cn, shape.ref, dst.ptr, ffi.nullptr));
+    } finally {
+      shape.dispose();
+    }
     return dst;
   }
 

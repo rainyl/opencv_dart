@@ -7,6 +7,7 @@
 - new: `dart run dartcv4:build_wasm` builds the module from an application, straight into its `web/`.
 - new: the module records the version it was built from, and `initDartcv()` warns a mismatch.
 - new: `TrackerVit` (video), the vision-transformer tracker from OpenCV: `create` from an ONNX model path with the `TrackerVit::Params` options, `init` / `update` / `getTrackingScore`, sync and async. It needs the `dnn` module next to `video` in `include_modules`; the model is `object_tracking_vittrack_2023sep.onnx` from opencv_zoo (~700 kB).
+- fix(core): keep `VecI32` alive across native calls in `Mat.reshapeTo`, `transposeND`, and `transposeNDAsync` instead of passing temporary `.i32.ref` views (#481).
 
 ## 2.3.3
 

@@ -1329,7 +1329,12 @@ Mat transpose(InputArray src, {OutputArray? dst}) {
 /// https://docs.opencv.org/master/d2/de8/group__core__array.html#ga46630ed6c0ea6254a35f447289bd7404
 Mat transposeND(InputArray src, List<int> order, {OutputArray? dst}) {
   dst ??= Mat.empty();
-  cvRun(() => ccore.cv_transposeND(src.ref, dst!.ref, order.i32.ref, ffi.nullptr));
+  final orderVec = order.i32;
+  try {
+    cvRun(() => ccore.cv_transposeND(src.ref, dst!.ref, orderVec.ref, ffi.nullptr));
+  } finally {
+    orderVec.dispose();
+  }
   return dst;
 }
 

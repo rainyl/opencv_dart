@@ -695,6 +695,25 @@ void main() async {
     expect(dst.size, [blobSize[0], blobSize[2], blobSize[3], blobSize[1]]);
   });
 
+  test('cv.transposeND async keeps VecI32 alive under GC pressure', () async {
+    final src = cv.Mat.ones(16, 16, cv.MatType.CV_8UC3);
+    final blob = await cv.blobFromImageAsync(src); // N C H W
+    final blobSize = blob.size;
+    final expected = [blobSize[0], blobSize[2], blobSize[3], blobSize[1]];
+    addTearDown(() {
+      blob.dispose();
+      src.dispose();
+    });
+    for (var i = 0; i < 100; i++) {
+      // Allocate short-lived Dart lists to encourage GC between native calls (#481).
+      final noise = List<int>.filled(1024, i);
+      final dst = await cv.transposeNDAsync(blob, [0, 2, 3, 1]);
+      expect(dst.size, expected);
+      expect(noise.length, 1024);
+      dst.dispose();
+    }
+  });
+
   test('cv.pow async', () async {
     final src = cv.Mat.fromScalar(512, 512, cv.MatType.CV_8UC3, cv.Scalar.all(2));
     final dst = await cv.powAsync(src, 3);
