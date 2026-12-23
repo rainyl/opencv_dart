@@ -276,20 +276,26 @@ class FreeType2 extends CvStruct<cvg.FreeType2> {
     final pBaseline = calloc<ffi.Int>();
     final pSize = calloc<cvg.CvSize>();
     final textPtr = text.toNativeUtf8().cast<ffi.Char>();
-    cvRun(
-      () => ccontrib.cv_freetype_FreeType2_getTextSize(
-        ref,
-        textPtr,
-        fontHeight,
-        thickness,
-        pBaseline,
-        pSize,
-        ffi.nullptr,
-      ),
-    );
-    final rval = (Size.fromPointer(pSize), pBaseline.value);
-    calloc.free(pBaseline);
-    return rval;
+    try {
+      cvRun(
+        () => ccontrib.cv_freetype_FreeType2_getTextSize(
+          ref,
+          textPtr,
+          fontHeight,
+          thickness,
+          pBaseline,
+          pSize,
+          ffi.nullptr,
+        ),
+      );
+      return (Size.fromPointer(pSize), pBaseline.value);
+    } catch (_) {
+      calloc.free(pSize);
+      rethrow;
+    } finally {
+      calloc.free(pBaseline);
+      calloc.free(textPtr);
+    }
   }
 
   static final finalizer = OcvFinalizer<cvg.FreeType2Ptr>(

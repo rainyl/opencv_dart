@@ -1435,10 +1435,18 @@ Mat polylines(
   final pBaseline = calloc<ffi.Int>();
   final size = calloc<cvg.CvSize>();
   final textPtr = text.toNativeUtf8().cast<ffi.Char>();
-  cvRun(() => cimgproc.cv_getTextSize(textPtr, fontFace, fontScale, thickness, pBaseline, size, ffi.nullptr));
-  final rval = (Size.fromPointer(size), pBaseline.value);
-  calloc.free(pBaseline);
-  return rval;
+  try {
+    cvRun(
+      () => cimgproc.cv_getTextSize(textPtr, fontFace, fontScale, thickness, pBaseline, size, ffi.nullptr),
+    );
+    return (Size.fromPointer(size), pBaseline.value);
+  } catch (_) {
+    calloc.free(size);
+    rethrow;
+  } finally {
+    calloc.free(pBaseline);
+    calloc.free(textPtr);
+  }
 }
 
 /// PutTextWithParams draws a text string.

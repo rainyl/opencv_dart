@@ -79,33 +79,38 @@ Future<Mat> imreadAsync(String filename, {int flags = IMREAD_COLOR}) async {
 bool imwrite(String filename, InputArray img, {VecI32? params}) {
   final fname = filename.toNativeUtf8().cast<ffi.Char>();
   final p = calloc<ffi.Bool>();
-  if (params == null) {
-    cvRun(() => cimgcodecs.cv_imwrite(fname.cast(), img.ref, p, ffi.nullptr));
-  } else {
-    cvRun(() => cimgcodecs.cv_imwrite_1(fname.cast(), img.ref, params.ref, p, ffi.nullptr));
+  try {
+    if (params == null) {
+      cvRun(() => cimgcodecs.cv_imwrite(fname.cast(), img.ref, p, ffi.nullptr));
+    } else {
+      cvRun(() => cimgcodecs.cv_imwrite_1(fname.cast(), img.ref, params.ref, p, ffi.nullptr));
+    }
+    return p.value;
+  } finally {
+    calloc.free(fname);
+    calloc.free(p);
   }
-  final rval = p.value;
-  calloc.free(p);
-  return rval;
 }
 
 /// async version of [imwrite]
 Future<bool> imwriteAsync(String filename, InputArray img, {VecI32? params}) async {
   final fname = filename.toNativeUtf8().cast<ffi.Char>();
   final p = calloc<ffi.Bool>();
-  void completeFunc(Completer<bool> c) {
-    final rval = p.value;
+  try {
+    if (params == null) {
+      return await cvRunAsync0(
+        (callback) => cimgcodecs.cv_imwrite(fname.cast(), img.ref, p, callback),
+        (c) => c.complete(p.value),
+      );
+    }
+    return await cvRunAsync0(
+      (callback) => cimgcodecs.cv_imwrite_1(fname.cast(), img.ref, params.ref, p, callback),
+      (c) => c.complete(p.value),
+    );
+  } finally {
+    calloc.free(fname);
     calloc.free(p);
-    return c.complete(rval);
   }
-
-  if (params == null) {
-    return cvRunAsync0((callback) => cimgcodecs.cv_imwrite(fname.cast(), img.ref, p, callback), completeFunc);
-  }
-  return cvRunAsync0(
-    (callback) => cimgcodecs.cv_imwrite_1(fname.cast(), img.ref, params.ref, p, callback),
-    completeFunc,
-  );
 }
 
 /// imencode encodes an image Mat into a memory buffer.

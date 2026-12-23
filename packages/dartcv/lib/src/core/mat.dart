@@ -1407,8 +1407,15 @@ class Mat extends CvStruct<cvg.Mat> {
   Scalar stdDev() {
     final mean = calloc<cvg.Scalar>();
     final sd = calloc<cvg.Scalar>();
-    cvRun(() => ccore.cv_meanStdDev(ref, mean, sd, ffi.nullptr));
-    return Scalar.fromPointer(sd);
+    try {
+      cvRun(() => ccore.cv_meanStdDev(ref, mean, sd, ffi.nullptr));
+      return Scalar.fromPointer(sd);
+    } catch (_) {
+      calloc.free(sd);
+      rethrow;
+    } finally {
+      calloc.free(mean);
+    }
   }
 
   /// Similar to [stdDev]

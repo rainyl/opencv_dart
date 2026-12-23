@@ -52,4 +52,13 @@ void main() async {
     );
     await cv.imwriteAsync("test/images_out/hei.png", mat);
   });
+
+  test('cv.FreeType2 getTextSize', () {
+    final ft = cv.FreeType2.create(filename: fontPath);
+    addTearDown(ft.dispose);
+    final (size, baseline) = ft.getTextSize("Hello", 30, cv.FILLED);
+    expect(size.width, greaterThan(0));
+    expect(size.height, greaterThan(0));
+    expect(baseline, isA<int>());
+  });
 }

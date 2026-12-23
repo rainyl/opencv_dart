@@ -1183,9 +1183,12 @@ Mat setIdentity(InputOutputArray mtx, {Scalar? s}) {
 (int rval, Mat roots) solveCubic(InputArray coeffs, {OutputArray? roots}) {
   roots ??= Mat.empty();
   final p = calloc<ffi.Int>();
-  cvRun(() => ccore.cv_solveCubic(coeffs.ref, roots!.ref, p, ffi.nullptr));
-  final rval = p.value;
-  return (rval, roots);
+  try {
+    cvRun(() => ccore.cv_solveCubic(coeffs.ref, roots!.ref, p, ffi.nullptr));
+    return (p.value, roots);
+  } finally {
+    calloc.free(p);
+  }
 }
 
 /// SolvePoly finds the real or complex roots of a polynomial equation.

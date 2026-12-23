@@ -1628,18 +1628,23 @@ Future<(Size size, int baseline)> getTextSizeAsync(
   int fontFace,
   double fontScale,
   int thickness,
-) {
+) async {
   final pBaseline = calloc<ffi.Int>();
   final size = calloc<cvg.CvSize>();
   final textPtr = text.toNativeUtf8().cast<ffi.Char>();
-  return cvRunAsync0(
-    (callback) => cimgproc.cv_getTextSize(textPtr, fontFace, fontScale, thickness, pBaseline, size, callback),
-    (c) {
-      final rval = (Size.fromPointer(size), pBaseline.value);
-      calloc.free(pBaseline);
-      return c.complete(rval);
-    },
-  );
+  try {
+    return await cvRunAsync0(
+      (callback) =>
+          cimgproc.cv_getTextSize(textPtr, fontFace, fontScale, thickness, pBaseline, size, callback),
+      (c) => c.complete((Size.fromPointer(size), pBaseline.value)),
+    );
+  } catch (_) {
+    calloc.free(size);
+    rethrow;
+  } finally {
+    calloc.free(pBaseline);
+    calloc.free(textPtr);
+  }
 }
 
 /// PutTextWithParams draws a text string.
