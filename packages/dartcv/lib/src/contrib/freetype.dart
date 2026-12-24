@@ -274,7 +274,7 @@ class FreeType2 extends CvStruct<cvg.FreeType2> {
   /// Also see [putText]
   (Size size, int baseline) getTextSize(String text, int fontHeight, int thickness) {
     final pBaseline = calloc<ffi.Int>();
-    final pSize = calloc<cvg.CvSize>();
+    final size = Size(0, 0);
     final textPtr = text.toNativeUtf8().cast<ffi.Char>();
     try {
       cvRun(
@@ -284,14 +284,11 @@ class FreeType2 extends CvStruct<cvg.FreeType2> {
           fontHeight,
           thickness,
           pBaseline,
-          pSize,
+          size.ptr,
           ffi.nullptr,
         ),
       );
-      return (Size.fromPointer(pSize), pBaseline.value);
-    } catch (_) {
-      calloc.free(pSize);
-      rethrow;
+      return (size, pBaseline.value);
     } finally {
       calloc.free(pBaseline);
       calloc.free(textPtr);

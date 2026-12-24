@@ -1433,16 +1433,14 @@ Mat polylines(
 /// http:///docs.opencv.org/master/d6/d6e/group__imgproc__draw.html#ga3d2abfcb995fd2db908c8288199dba82
 (Size size, int baseline) getTextSize(String text, int fontFace, double fontScale, int thickness) {
   final pBaseline = calloc<ffi.Int>();
-  final size = calloc<cvg.CvSize>();
+  final size = Size(0, 0);
   final textPtr = text.toNativeUtf8().cast<ffi.Char>();
   try {
     cvRun(
-      () => cimgproc.cv_getTextSize(textPtr, fontFace, fontScale, thickness, pBaseline, size, ffi.nullptr),
+      () =>
+          cimgproc.cv_getTextSize(textPtr, fontFace, fontScale, thickness, pBaseline, size.ptr, ffi.nullptr),
     );
-    return (Size.fromPointer(size), pBaseline.value);
-  } catch (_) {
-    calloc.free(size);
-    rethrow;
+    return (size, pBaseline.value);
   } finally {
     calloc.free(pBaseline);
     calloc.free(textPtr);

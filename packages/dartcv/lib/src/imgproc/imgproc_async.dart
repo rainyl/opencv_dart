@@ -1630,17 +1630,14 @@ Future<(Size size, int baseline)> getTextSizeAsync(
   int thickness,
 ) async {
   final pBaseline = calloc<ffi.Int>();
-  final size = calloc<cvg.CvSize>();
+  final size = Size(0, 0);
   final textPtr = text.toNativeUtf8().cast<ffi.Char>();
   try {
     return await cvRunAsync0(
       (callback) =>
-          cimgproc.cv_getTextSize(textPtr, fontFace, fontScale, thickness, pBaseline, size, callback),
-      (c) => c.complete((Size.fromPointer(size), pBaseline.value)),
+          cimgproc.cv_getTextSize(textPtr, fontFace, fontScale, thickness, pBaseline, size.ptr, callback),
+      (c) => c.complete((size, pBaseline.value)),
     );
-  } catch (_) {
-    calloc.free(size);
-    rethrow;
   } finally {
     calloc.free(pBaseline);
     calloc.free(textPtr);
