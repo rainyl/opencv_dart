@@ -15,9 +15,16 @@
 # root), or directly with -DOPENCV_SOURCE_DIR=<path>. Must remain idempotent
 # across re-configures on cached build trees and cross-platform (no external
 # `patch` or `git` binary required).
+# `src/CMakeLists.txt` passes -DOPENCV_4_IOS15_PATCH_HASH=<sha256 of this script> so
+# FetchContent sees the command change and re-runs it after an edit, and
+# -DOPENCV_4_IOS15_PATCH_STRICT=ON on iOS/visionOS/tvOS, where a source layout this
+# script does not recognize is a fatal error rather than a warning.
 
 if(NOT DEFINED OPENCV_SOURCE_DIR)
   set(OPENCV_SOURCE_DIR "${CMAKE_CURRENT_BINARY_DIR}")
+endif()
+if(NOT DEFINED OPENCV_4_IOS15_PATCH_STRICT)
+  set(OPENCV_4_IOS15_PATCH_STRICT OFF)
 endif()
 
 set(_avf_file "${OPENCV_SOURCE_DIR}/modules/videoio/src/cap_avfoundation.mm")
@@ -68,11 +75,17 @@ if(NOT _old_idx EQUAL -1)
   message(STATUS "[dartcv] Patched OpenCV 4.x modules/videoio/src/cap_avfoundation.mm for iOS 15+ VideoCapture")
 else()
   string(FIND "${_avf_content}" "${_avf_new}" _new_idx)
-  string(FIND "${_avf_content}" "dispatch_semaphore_wait(" _sem_idx)
+  string(FIND "${_avf_content}" "dispatch_semaphore_wait(loaded, DISPATCH_TIME_FOREVER);" _upstream_idx)
   if(NOT _new_idx EQUAL -1)
     message(STATUS "[dartcv] OpenCV modules/videoio/src/cap_avfoundation.mm is already patched")
-  elseif(NOT _sem_idx EQUAL -1)
-    message(STATUS "[dartcv] OpenCV modules/videoio/src/cap_avfoundation.mm already waits synchronously for video tracks")
+  elseif(NOT _upstream_idx EQUAL -1)
+    message(STATUS "[dartcv] OpenCV modules/videoio/src/cap_avfoundation.mm already has the upstream synchronous fix")
+  elseif(OPENCV_4_IOS15_PATCH_STRICT)
+    message(FATAL_ERROR
+      "[dartcv] Expected iOS 15+ loadTracksWithMediaType block was not found in ${_avf_file}, "
+      "and the file is not recognized as already fixed. Refusing to build an iOS/visionOS binary "
+      "with the broken VideoCapture path; update src/cmake/patch_opencv_4x.cmake for this OpenCV version."
+    )
   else()
     message(WARNING
       "[dartcv] Expected iOS 15+ loadTracksWithMediaType block was not found in ${_avf_file}; "

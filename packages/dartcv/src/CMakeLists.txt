@@ -152,17 +152,31 @@ if(DARTCV_BUILD_OPENCV_FROM_SOURCE)
   # Apply OpenCV 4.x compatibility patches (e.g. iOS 15+ AVFoundation
   # VideoCapture fix from opencv/opencv#31507, which is not backported to 4.x).
   # Restricted strictly to OpenCV 4.x so 5.x builds remain untouched.
-  set(_opencv_patch_args)
+  # FetchContent only re-runs PATCH_COMMAND when it populates the source or when
+  # the command itself changes, so the patch script's hash is part of the
+  # command: editing the patch re-applies it to an already-populated cached
+  # build tree instead of silently testing the old patch.
+  set(_opencv_4_ios15_patch_args)
   if(OPENCV_VERSION VERSION_GREATER_EQUAL "4.0" AND OPENCV_VERSION VERSION_LESS "5.0")
-    set(_opencv_patch_args
-      PATCH_COMMAND "${CMAKE_COMMAND}" -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/patch_opencv_4x.cmake"
+    set(_opencv_4_ios15_patch_script "${CMAKE_CURRENT_SOURCE_DIR}/cmake/patch_opencv_4x.cmake")
+    file(SHA256 "${_opencv_4_ios15_patch_script}" _opencv_4_ios15_patch_hash)
+    if(CMAKE_SYSTEM_NAME MATCHES "^(iOS|visionOS|tvOS)$")
+      set(_opencv_4_ios15_patch_strict ON)
+    else()
+      set(_opencv_4_ios15_patch_strict OFF)
+    endif()
+    set(_opencv_4_ios15_patch_args
+      PATCH_COMMAND "${CMAKE_COMMAND}"
+        "-DOPENCV_4_IOS15_PATCH_HASH=${_opencv_4_ios15_patch_hash}"
+        "-DOPENCV_4_IOS15_PATCH_STRICT=${_opencv_4_ios15_patch_strict}"
+        -P "${_opencv_4_ios15_patch_script}"
     )
   endif()
 
   FetchContent_Declare(
     opencv
     URL https://github.com/opencv/opencv/archive/refs/tags/${OPENCV_VERSION}.tar.gz
-    ${_opencv_patch_args}
+    ${_opencv_4_ios15_patch_args}
   )
   FetchContent_MakeAvailable(opencv)
   set(DARTCV_DEP_INCLUDE_DIRS
