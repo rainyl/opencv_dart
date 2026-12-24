@@ -1406,9 +1406,13 @@ class Mat extends CvStruct<cvg.Mat> {
   /// [Scalar] order is same as [Mat], i.e., BGR -> BGR
   Scalar stdDev() {
     final mean = calloc<cvg.Scalar>();
-    final sd = calloc<cvg.Scalar>();
-    cvRun(() => ccore.cv_meanStdDev(ref, mean, sd, ffi.nullptr));
-    return Scalar.fromPointer(sd);
+    final sd = Scalar();
+    try {
+      cvRun(() => ccore.cv_meanStdDev(ref, mean, sd.ptr, ffi.nullptr));
+      return sd;
+    } finally {
+      calloc.free(mean);
+    }
   }
 
   /// Similar to [stdDev]
